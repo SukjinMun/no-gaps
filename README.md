@@ -13,12 +13,15 @@ each with a check that flags the months you haven't recorded.
   gap check, seed), registration and the users seed.
 - **Suk Jin Mun**: Address timeline (addresses collection, page, routes, seed).
 
-Each partner wrote the full stack of their own part. Before the code freeze Suk also made a few
-small fixes in Alejandra's files in pull requests #6 and #7. He removed two unused imports and a
-leftover `console.log`. He added a `name` attribute to the form inputs and alt text to the logo.
-He gave the login form its own CSS rules and fixed the hover color of the brand link.
-For the final project Suk also changed the login and registration forms, the top bar, the footer
-and the colors.
+Each partner wrote the full stack of their own part. Before the code freeze of Project 3, Suk also
+made a few small fixes in Alejandra's files in pull requests #6 and #7. In those fixes, Suk removed
+two unused imports and a leftover `console.log`, and he added a `name` attribute to the form inputs
+and alt text to the logo. Suk also gave the login form its own CSS rules and fixed the hover color
+of the brand link.
+
+The final project is the last project of the course, and it improves Project 3 in design,
+accessibility and usability. For the final project, Suk also changed the login and registration
+forms, the top bar, the footer and the colors.
 
 ## Class
 
@@ -43,12 +46,14 @@ The app organizes what you enter; it doesn't verify it.
 
 ## Usability study
 
-Project 3 is the version of No Gaps before the final project. The final app is the version after the
-final project. Suk Jin Mun tested the address pages of Project 3 with three participants who each
-did three tasks. The study found nine issues, and the final app changes eight of them. For example,
-the app now opens a Start page after the login instead of the Jobs & Schools page.
-[docs/USABILITY.md](docs/USABILITY.md) lists the nine issues, the changes and seven pictures of the
-app before and after.
+Project 3 is the version of No Gaps before the final project, and the final app is the version after
+the final project. Suk Jin Mun tested the address pages of Project 3 with three participants who
+each
+did three tasks, and the study found nine issues. The final app changes eight of the nine issues,
+while the ninth issue is that the app is in English only and gets no change. One of those eight
+issues was that in Project 3 the app opened the Jobs & Schools page after login, so the final app
+opens a Start page instead. [docs/USABILITY.md](docs/USABILITY.md) lists the nine issues, the eight
+changes and seven pictures of the app before and after.
 
 ## Demo
 
@@ -85,16 +90,16 @@ Demo accounts (password `nogaps-demo`):
 3. The **Start** page opens with one card for Addresses and one card for Jobs & Schools. Press
    **Open Addresses**.
 4. Press **+ Add address** and fill each box marked required. For the address where you live now,
-   check **I live here now**, and the form then needs no end month. Press **Save address**, and the
-   Addresses page opens again.
-5. Read the **Gap check** at the top of the Addresses page. The Gap check counts the months of the
-   last 5 years that have an address. A gap is a run of months with no address. The Gap check shows
-   each gap in a yellow row. An overlap is a run of months that two addresses share. The Gap check
-   shows each overlap in a red row.
+   check **I live here now**, so the form needs no end month. Press **Save address** to return to
+   the Addresses page.
+5. Read the **Gap check** at the top of the Addresses page. The Gap check counts how many months of
+   the last 5 years have an address. A run of months with no address is a gap, and the Gap check
+   shows each gap in a yellow row. A run of months that two addresses share is an overlap, and the
+   Gap check shows each overlap in a red row.
 6. To fill a gap, press **Add address for these months** in its yellow row. The form opens with
    **Start month** and **End month** already set to that gap. Enter the address and press
    **Save address**.
-7. To correct an overlap, select a street name in the red row. The form of that address opens.
+7. To correct an overlap, select a street name in the red row to open the form for that address.
    Change the month that the red row names and press **Save changes**.
 
 The Addresses page and the Jobs & Schools page each have a short guide under
@@ -104,20 +109,23 @@ The Addresses page and the Jobs & Schools page each have a short guide under
 
 ### Fonts
 
-Page titles, section titles and the name No Gaps use the serif font Merriweather. All other text
-uses the sans serif font Public Sans. A serif font looks formal and official, like a green card form
-or a rental application. A plain sans serif font stays easy to read in the small labels, hints and
-error messages of the forms. The two fonts differ in shape, so the titles stand apart from the text.
-Both fonts load from Google Fonts by a link in `frontend/index.html`.
+Page titles, section titles and the name No Gaps use the serif font Merriweather, and all other
+text uses the sans serif font Public Sans. A serif font looks formal and official, like a green
+card form or a rental application. A plain sans serif font stays easy to read in the small labels,
+hints and error messages of the forms. Merriweather and Public Sans differ in shape, so titles look
+distinct from body text. Project 3 used the system font of the computer for all text, but the final
+app loads both fonts from Google Fonts by a link in `frontend/index.html`.
 
 ### Colors
 
-The color palette is a complementary scheme. Two colors are complementary when they sit on opposite
-sides of the color wheel. The main color is the blue `#0b5ed7` at hue 216, and its complement is the
-yellow `#ffd966` at hue 45. The two hues lie 171 degrees apart on the color wheel, close to the 180
-degrees of opposite sides. The dark slate `#1e293b` of the top bar and the footer is a dark shade
-of the main blue. Green, red and the grays come from the colors of Bootstrap 5. The colors are
-variables at the top of `frontend/src/index.css`.
+Two colors on opposite sides of the color wheel form a complementary scheme, and No Gaps uses this
+scheme for its palette. The main color is the blue `#0b5ed7` at hue 216, and its complement is the
+yellow `#ffd966` at hue 45. Those two hues lie 171 degrees apart on the color wheel, close to the
+180 degrees of opposite sides.
+
+The dark slate `#1e293b` of the top bar and the footer is a dark shade of the main blue. Green, red
+and the grays come from Bootstrap 5, and all colors appear as variables at the top of
+`frontend/src/index.css`.
 
 | Color                    | Value                           | Meaning                                                                                 |
 | ------------------------ | ------------------------------- | --------------------------------------------------------------------------------------- |
@@ -134,39 +142,50 @@ the Start, Addresses and address form pages, the logo, the titles and the cards 
 
 ## Accessibility
 
-A state is one page in one condition, such as a form that shows its error messages. The
-accessibility checker axe-core 4.14.1 tested 27 states of the app. The 27 states cover every page,
-19 of them at 1280 pixels wide and 8 at 390 pixels wide. An incomplete result is a check that
-axe-core cannot decide and leaves to a person. The checker found 0 violations and 0 incomplete
-results in the 27 states.
-
 The focus mark is the outline that shows which control the keyboard will use. The final app draws
-the focus mark as a dark blue outline 3 pixels wide. On the dark top bar the outline is light blue.
-The contrast ratio of the focus mark against its background is between 7.01 and 9.36. In Project 3
-this ratio was between 1.41 and 2.15. The Web Content Accessibility Guidelines ask for at least 3.
+the focus mark as a dark blue outline 3 pixels wide, and on the dark top bar the outline is light
+blue. The contrast ratio of the focus mark against its background is between 7.01 and 9.36,
+compared with 1.41 to 2.15 in Project 3. The Web Content Accessibility Guidelines ask for a
+contrast ratio of at least 3.
 
-A script did every task of the app with real key presses and no mouse. None of the 498 steps failed,
-but the script recorded two faults on the Jobs & Schools page. The timeline bar of that page has one
-button for each run of months with the same entries. The bar cuts off the focus mark of these
-buttons. After **Save activity** and **Yes, delete** on that page, the keyboard focus moves to the
-page body.
+The link **Skip to main content** comes first in the Tab order of every page. The skip link appears
+when it has the focus and moves the focus past the top bar to the main heading. In Project 3 every
+page had the browser tab title No Gaps, but in the final app each page has its own browser tab
+title such as `Addresses | No Gaps`. After a link opens a new page, the keyboard focus moves to the
+main heading of that page. The address form is the exception, and its cursor starts in
+**Street address**.
 
-The link **Skip to main content** comes first in the Tab order of every page. This link moves the
-focus past the top bar to the page title. Each page has its own title in the browser tab, such as
-`Addresses | No Gaps`. After a link opens a new page, the keyboard focus moves to the title of that
-page. The address form is the exception, and its cursor starts in Street address.
+Each page uses its main heading as its only `h1` element and skips no heading level. In the HTML of
+each page, the `header` with the `nav` comes first, then the `main` and then the `footer`.
 
-The page title of each page is its only `h1` element, and no heading level is skipped. In the HTML
-of each page, the `header` with the `nav` comes first, then the `main` and then the `footer`.
+A script did every task of the final app with real key presses and no mouse. A step fails when the
+script cannot do the step with the keyboard, and a fault is a problem that the script saw while the
+step still worked. None of the 498 steps failed, but the script recorded two faults on the Jobs &
+Schools page.
 
-Lighthouse 13.7.0 gave an accessibility score of 100 to every page except Jobs & Schools, on desktop
-and on mobile. Jobs & Schools scored 96 because some buttons of its timeline bar are narrower than
-24 pixels. The check for buttons narrower than 24 pixels is off by default in axe-core 4.14.1 and on
-in Lighthouse.
+The timeline bar on Jobs & Schools has one button for each run of months with the same entries.
+First, the timeline bar cuts off the focus mark of those buttons. Second, after **Save activity**
+and **Yes, delete** on Jobs & Schools, the keyboard focus moves to the page body. Because focus
+moves to the page body, the next press of Tab starts again at the top of the page.
+
+A state is one page in one condition, such as a form that shows its error messages. The
+accessibility checker axe-core 4.14.1 tested 27 states covering every page of the final app. Of
+those 27 states, 19 ran in a browser window 1280 pixels wide and 8 ran in a browser window 390
+pixels wide. An incomplete result is a check that axe-core cannot decide and leaves to a person.
+The checker found 0 violations and 0 incomplete results in the 27 states, and Project 3 also had 0
+violations in axe-core.
+
+In Lighthouse 13.7.0 the highest accessibility score is 100, and the login, Create account, Start
+and address pages got 100 on desktop and on mobile. Jobs & Schools is the only other page of the
+app, and Lighthouse gave that page 96 because some buttons of its timeline bar are narrower than
+24 pixels. The check for buttons narrower than 24 pixels is off by default in axe-core 4.14.1 and
+on in Lighthouse. In Project 3 Lighthouse gave the same scores of 100 to the login, Create account
+and address pages and 96 to Jobs & Schools. Because both versions got the same scores, Lighthouse
+does not show the three accessibility changes in the focus mark, skip link and browser tab titles.
 
 To repeat the axe test, log in as `demo.gaps` and scan each page with the browser extension axe
-DevTools. The numbers above come from axe-core 4.14.1 on a local copy of the app. The extension may
-run another version of axe-core.
+DevTools. The axe-core numbers above come from axe-core 4.14.1 on a local copy of the final app,
+and the browser extension may run another version of axe-core.
 
 ## Tech stack
 
