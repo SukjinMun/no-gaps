@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import Alert from "react-bootstrap/Alert";
 import Button from "react-bootstrap/Button";
@@ -7,18 +7,32 @@ import { Link } from "react-router-dom";
 import AddressField from "./AddressField.jsx";
 import "./AddressForm.css";
 
-export default function AddressForm({ initialAddress, errors, submitLabel, onSave }) {
+export default function AddressForm({ initialAddress, errors, otherCurrent, submitLabel, onSave }) {
   const [address, setAddress] = useState(initialAddress);
   const [saving, setSaving] = useState(false);
+  const [asking, setAsking] = useState(false);
+  const form = useRef(null);
+  const currentBox = useRef(null);
   const errorCount = Object.keys(errors).length;
+
+  // The save button is disabled while it has focus, so focus goes to the first marked box.
+  useEffect(() => {
+    form.current.querySelector('[aria-invalid="true"]')?.focus();
+  }, [errors]);
 
   const onChange = (event) => {
     const { name, value, type, checked } = event.target;
+    if (name === "current") setAsking(false);
     setAddress({ ...address, [name]: type === "checkbox" ? checked : value });
   };
 
   const onSubmit = async (event) => {
     event.preventDefault();
+    if (address.current && otherCurrent.length > 0 && !asking) {
+      setAsking(true);
+      return;
+    }
+    setAsking(false);
     setSaving(true);
     await onSave({
       ...address,
@@ -27,8 +41,14 @@ export default function AddressForm({ initialAddress, errors, submitLabel, onSav
     setSaving(false);
   };
 
+  const question = `${otherCurrent.join(" and ")} ${
+    otherCurrent.length === 1
+      ? "is already your current address"
+      : "are already your current addresses"
+  }. Save this address as current too?`;
+
   return (
-    <Form noValidate onSubmit={onSubmit} className="address-form">
+    <Form noValidate onSubmit={onSubmit} className="address-form" ref={form}>
       {errorCount > 0 && (
         <Alert variant="danger" className="address-form-alert">
           {errors.form ??
@@ -36,14 +56,15 @@ export default function AddressForm({ initialAddress, errors, submitLabel, onSav
         </Alert>
       )}
 
-      <div className="address-form-row address-form-row-street">
+      <div className="address-form-row">
         <AddressField
           label="Street address"
           name="street"
           value={address.street}
           onChange={onChange}
           error={errors.street}
-          autoComplete="address-line1"
+          required
+          autoFocus
         />
         <AddressField
           label="Apartment or unit"
@@ -52,7 +73,6 @@ export default function AddressForm({ initialAddress, errors, submitLabel, onSav
           onChange={onChange}
           error={errors.unit}
           optional
-          autoComplete="address-line2"
         />
       </div>
 
@@ -63,7 +83,7 @@ export default function AddressForm({ initialAddress, errors, submitLabel, onSav
           value={address.city}
           onChange={onChange}
           error={errors.city}
-          autoComplete="address-level2"
+          required
         />
         <AddressField
           label="State or province"
@@ -72,7 +92,6 @@ export default function AddressForm({ initialAddress, errors, submitLabel, onSav
           onChange={onChange}
           error={errors.state}
           optional
-          autoComplete="address-level1"
         />
       </div>
 
@@ -84,7 +103,6 @@ export default function AddressForm({ initialAddress, errors, submitLabel, onSav
           onChange={onChange}
           error={errors.zip}
           optional
-          autoComplete="postal-code"
         />
         <AddressField
           label="Country"
@@ -92,7 +110,7 @@ export default function AddressForm({ initialAddress, errors, submitLabel, onSav
           value={address.country}
           onChange={onChange}
           error={errors.country}
-          autoComplete="country-name"
+          required
         />
       </div>
 
@@ -104,6 +122,7 @@ export default function AddressForm({ initialAddress, errors, submitLabel, onSav
           value={address.startMonth}
           onChange={onChange}
           error={errors.startMonth}
+          required
         />
         <AddressField
           label="End month"
@@ -112,6 +131,10 @@ export default function AddressForm({ initialAddress, errors, submitLabel, onSav
           value={address.endMonth}
           onChange={onChange}
           error={errors.endMonth}
+          hint={
+            address.current ? "The end month is not used because this is your current address." : ""
+          }
+          required={!address.current}
           min={address.startMonth}
           disabled={address.current}
         />
@@ -119,7 +142,14 @@ export default function AddressForm({ initialAddress, errors, submitLabel, onSav
 
       <div>
         <label className="address-form-choice">
-          <input type="checkbox" name="current" checked={address.current} onChange={onChange} />
+          <input
+            type="checkbox"
+            name="current"
+            checked={address.current}
+            onChange={onChange}
+            autoComplete="off"
+            ref={currentBox}
+          />
           <span>I live here now (no end month)</span>
         </label>
         <p className="address-form-hint">
@@ -168,19 +198,36 @@ export default function AddressForm({ initialAddress, errors, submitLabel, onSav
         optional
       />
 
-      <div className="address-form-actions">
-        <Button type="submit" className="address-form-save" disabled={saving}>
-          {submitLabel}
-        </Button>
-        <Button
-          as={Link}
-          variant="outline-secondary"
-          className="address-form-cancel"
-          to="/addresses"
-        >
-          Cancel
-        </Button>
-      </div>
+      {asking ? (
+        <div className="address-form-actions">
+          <p role="alert" className="address-form-confirm">
+            {question}
+          </p>
+          <Button type="submit" className="address-form-save" disabled={saving} autoFocus>
+            Yes, save
+          </Button>
+          <Button
+            type="button"
+            variant="outline-secondary"
+            className="address-form-cancel"
+            onClick={() => {
+              setAsking(false);
+              currentBox.current.focus();
+            }}
+          >
+            Cancel
+          </Button>
+        </div>
+      ) : (
+        <div className="address-form-actions">
+          <Button type="submit" className="address-form-save" disabled={saving}>
+            {submitLabel}
+          </Button>
+          <Link className="btn btn-outline-secondary address-form-cancel" to="/addresses">
+            Cancel
+          </Link>
+        </div>
+      )}
     </Form>
   );
 }
@@ -188,6 +235,7 @@ export default function AddressForm({ initialAddress, errors, submitLabel, onSav
 AddressForm.propTypes = {
   initialAddress: PropTypes.object.isRequired,
   errors: PropTypes.object.isRequired,
+  otherCurrent: PropTypes.arrayOf(PropTypes.string).isRequired,
   submitLabel: PropTypes.string.isRequired,
   onSave: PropTypes.func.isRequired,
 };

@@ -39,6 +39,33 @@ export default function AddressFormPage() {
   );
   const [status, setStatus] = useState(id ? "loading" : "ready");
   const [errors, setErrors] = useState({});
+  const [otherCurrent, setOtherCurrent] = useState([]);
+
+  // The form opens at its top, not at the scroll position of the page before.
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, []);
+
+  useEffect(() => {
+    const loadCurrent = async () => {
+      try {
+        const res = await fetch("/api/addresses");
+        if (!res.ok) {
+          return;
+        }
+        const data = await res.json();
+        setOtherCurrent(
+          data.addresses
+            .filter((other) => other.current && other._id !== id)
+            .map((other) => other.street),
+        );
+      } catch (error) {
+        console.error("Failed to load the current address:", error);
+      }
+    };
+
+    loadCurrent();
+  }, [id]);
 
   useEffect(() => {
     if (!id) {
@@ -126,6 +153,7 @@ export default function AddressFormPage() {
           <AddressForm
             initialAddress={address}
             errors={errors}
+            otherCurrent={otherCurrent}
             submitLabel={id ? "Save changes" : "Save address"}
             onSave={saveAddress}
           />

@@ -10,7 +10,8 @@
   font-weight: 600;
 }
 
-.address-field-optional {
+.address-field-optional,
+.address-field-required {
   font-weight: 400;
   color: var(--muted);
 }
@@ -21,8 +22,20 @@
   border-color: var(--input-border);
 }
 
-.address-field [aria-invalid="true"] {
+.address-field .form-control:focus {
+  border-color: var(--primary-dark);
+  box-shadow: 0 0 0 2px var(--primary-dark);
+  background-color: var(--primary-bg);
+}
+
+.address-field .form-control[aria-invalid="true"] {
   border: 2px solid var(--danger);
+}
+
+.address-field-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
 }
 
 .address-field-error {

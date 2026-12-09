@@ -24,6 +24,19 @@
   --bar-bg: #1e293b;
   --bar-text: #ffffff;
   --bar-muted: #cbd5e1;
+  --primary-bg: #e7f1ff;
+  --on-primary: #ffffff;
+  --danger-text: #58151c;
+  --danger-border: #f1aeb5;
+  --success-bg: #d1e7dd;
+  --success-text: #0a3622;
+  --success-border: #a3cfbb;
+  --explained-bg: #cff4fc;
+  --button-border: #adb5bd;
+  --disabled-bg: #e9ecef;
+  --gap-button-border: #c9a227;
+  --focus: #084298;
+  --focus-on-dark: #86b7fe;
 }
 
 /* Bootstrap loads first. These rules keep the browser defaults that the shared pages rely on. */
