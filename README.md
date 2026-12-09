@@ -52,11 +52,20 @@ app before and after.
 
 ## Demo
 
-- Deployed app: [no-gaps.onrender.com](https://no-gaps.onrender.com). The first load can take about
-  a minute because the free server sleeps when it is idle.
-- Video: [YouTube](https://youtu.be/9in8LgxNYj0)
+The branch [`final-project`](https://github.com/SukjinMun/no-gaps/tree/final-project) holds the
+final project. The branch [`project3`](https://github.com/SukjinMun/no-gaps/tree/project3) holds
+Project 3 as it was submitted.
+
+- Deployed app of the final project:
+  [no-gaps-final.onrender.com](https://no-gaps-final.onrender.com). The first load can take about a
+  minute because the free server sleeps when it is idle.
+- Deployed app of Project 3: [no-gaps.onrender.com](https://no-gaps.onrender.com)
+- Video of Project 3: [YouTube](https://youtu.be/9in8LgxNYj0)
 - Design document: [docs/DESIGN.pdf](docs/DESIGN.pdf)
-- Slides: [Google Slides](https://docs.google.com/presentation/d/1r8hK2WlgtJ56rmtv6cy-PEECMXk2hrNlZG-sYHmKLh0/edit?usp=sharing)
+- Slides of Project 3: [Google Slides](https://docs.google.com/presentation/d/1r8hK2WlgtJ56rmtv6cy-PEECMXk2hrNlZG-sYHmKLh0/edit?usp=sharing)
+
+The two deployed apps use the same database. An entry that you add in one app also shows in the
+other app.
 
 Demo accounts (password `nogaps-demo`):
 
@@ -285,5 +294,7 @@ Where each rubric item is in this repository.
 
 ## Code freeze
 
-Suk Jin Mun's last code commit before the code freeze on 2026.11.17 at 2:59 am ET is 2289b35.
-Alejandra Aimee Rivas Montes's last code commit before the code freeze on 2026.11.17 at 2:59 am ET is 3815e47.
+The code freeze of Project 3 was on 2026.11.17 at 2:59 am ET.
+
+- Suk Jin Mun's last code commit before that code freeze is 2289b35.
+- Alejandra Aimee Rivas Montes's last code commit before that code freeze is 3815e47.
