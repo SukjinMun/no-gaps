@@ -16,8 +16,8 @@
   --gap-border: #e0c46b;
   --covered: #198754;
   --explained: #055160;
-  --work: #0b5ed7;
-  --school: #198754;
+  --work: var(--primary);
+  --school: var(--covered);
   --other: #0aa2c0;
   --gap-fill: #ffd966;
   --radius: 8px;
@@ -37,6 +37,9 @@
   --gap-button-border: #c9a227;
   --focus: #084298;
   --focus-on-dark: #86b7fe;
+  --font-text:
+    "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-title: Merriweather, Georgia, "Times New Roman", serif;
 }
 
 /* Bootstrap loads first. These rules keep the browser defaults that the shared pages rely on. */
@@ -87,20 +90,18 @@ input {
   padding: revert;
 }
 
+/* Month boxes then match the height of the text boxes. */
+::-webkit-datetime-edit-fields-wrapper {
+  padding-block: 0;
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    "Helvetica Neue",
-    Arial,
-    sans-serif;
+  font-family: var(--font-text);
   color: var(--text);
   background: var(--page);
   line-height: 1.5;
@@ -128,7 +129,25 @@ textarea {
   font: inherit;
 }
 
+h1,
+h2 {
+  font-family: var(--font-title);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--primary);
+}
+
 :focus-visible {
-  outline: 3px solid #86b7fe;
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
+}
+
+/* Bootstrap gives its buttons and boxes a faint glow instead of an outline. */
+.btn:focus-visible,
+.form-control:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: none;
 }

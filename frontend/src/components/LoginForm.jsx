@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 import { logIn } from "../api/authApi.js";
@@ -9,6 +9,7 @@ export default function LoginForm({ notice, onLoggedIn }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
+  const passwordBox = useRef(null);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -20,6 +21,8 @@ export default function LoginForm({ notice, onLoggedIn }) {
     } catch (loginError) {
       setError(loginError.message);
       setSending(false);
+      // The disabled button lost the focus.
+      passwordBox.current.focus();
     }
   }
 
@@ -27,7 +30,10 @@ export default function LoginForm({ notice, onLoggedIn }) {
     <main className="login">
       <div className="login__intro">
         <h1>Log in</h1>
-        <p>See your addresses, jobs and schools, and any months missing from them.</p>
+        <p>
+          A rental or visa form asks for every home address of the last 5 years. No Gaps shows you
+          the months that are missing.
+        </p>
       </div>
 
       <form className="login__card" onSubmit={handleSubmit}>
@@ -63,6 +69,7 @@ export default function LoginForm({ notice, onLoggedIn }) {
             type="password"
             autoComplete="current-password"
             required
+            ref={passwordBox}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />

@@ -19,6 +19,7 @@
   align-items: center;
   gap: 10px;
   color: var(--bar-text);
+  font-family: var(--font-title);
   font-weight: 700;
   font-size: 20px;
   text-decoration: none;
@@ -74,4 +75,14 @@
   background: transparent;
   color: var(--bar-text);
   cursor: pointer;
+}
+
+.navbar__logout:hover {
+  background: var(--bar-text);
+  color: var(--bar-bg);
+}
+
+/* The dark focus mark does not show on the dark bar. */
+.navbar :focus-visible {
+  outline-color: var(--focus-on-dark);
 }

@@ -4,3 +4,33 @@
   padding: 32px 16px;
   color: var(--muted);
 }
+
+.app__skip {
+  align-self: flex-start;
+  margin: 8px 16px;
+  padding: 8px 12px;
+  font-weight: 600;
+}
+
+/* Hidden until it has the focus. */
+.app__skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The pages keep the column layout that #root gives them. */
+.app__main {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The content area takes the focus only as a starting point, so it shows no mark. */
+.app__main:focus {
+  outline: none;
+}
