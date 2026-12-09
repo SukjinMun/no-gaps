@@ -23,14 +23,14 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .address-form-row-street {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  .address-form-landlord .address-form-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 /* Checkbox, hint and landlord */
 .address-form-choice {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
   min-height: 44px;
@@ -67,6 +67,13 @@
   gap: 12px;
 }
 
+.address-form-confirm {
+  flex-basis: 100%;
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
 /* The Bootstrap buttons take the shared colors */
 .address-form-save,
 .address-form-cancel {
@@ -87,5 +94,10 @@
 .address-form-cancel {
   --bs-btn-color: var(--muted);
   --bs-btn-bg: var(--surface);
-  --bs-btn-border-color: #adb5bd;
+  --bs-btn-border-color: var(--button-border);
+  --bs-btn-hover-color: var(--on-primary);
+  --bs-btn-hover-bg: var(--muted);
+  --bs-btn-hover-border-color: var(--muted);
+  --bs-btn-active-bg: var(--muted);
+  --bs-btn-active-border-color: var(--muted);
 }

@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Alert from "react-bootstrap/Alert";
-import Button from "react-bootstrap/Button";
 import { Link } from "react-router-dom";
 import AddressGapCheck from "../components/AddressGapCheck.jsx";
 import AddressTimeline from "../components/AddressTimeline.jsx";
@@ -9,6 +8,8 @@ import "./AddressesPage.css";
 export default function AddressesPage() {
   const [addresses, setAddresses] = useState([]);
   const [check, setCheck] = useState(null);
+  const [currentIds, setCurrentIds] = useState([]);
+  const [endMonths, setEndMonths] = useState({});
   const [total, setTotal] = useState(0);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("loading");
@@ -32,6 +33,13 @@ export default function AddressesPage() {
         return;
       }
       setAddresses(data.addresses);
+      if (query === "") {
+        // The check counts every address, so these come from an unfiltered answer
+        setCurrentIds(data.addresses.filter((address) => address.current).map(({ _id }) => _id));
+        setEndMonths(
+          Object.fromEntries(data.addresses.map(({ _id, endMonth }) => [_id, endMonth])),
+        );
+      }
       setCheck(data.check);
       setTotal(data.total);
       setStatus("ready");
@@ -50,19 +58,22 @@ export default function AddressesPage() {
   }, [reloadAddresses, query]);
 
   const deleteAddress = async (id) => {
+    let deleted = true;
     try {
       const res = await fetch(`/api/addresses/${encodeURIComponent(id)}`, {
         method: "DELETE",
       });
-      if (!res.ok) {
+      // A second click on Yes, delete finds the address already deleted
+      if (!res.ok && res.status !== 404) {
         throw new Error(`Status ${res.status}`);
       }
-      setDeleteFailed(false);
     } catch (error) {
       console.error("Failed to delete address:", error);
-      setDeleteFailed(true);
+      deleted = false;
     }
+    setDeleteFailed(!deleted);
     await reloadAddresses();
+    return deleted;
   };
 
   return (
@@ -71,14 +82,14 @@ export default function AddressesPage() {
         <div>
           <h1 className="addresses-page-title">Addresses</h1>
           <p className="addresses-page-lead">
-            Every address you lived at, with any missing months and overlaps in the last 5 years
-            flagged.
+            A rental or visa form asks for every home address of the last 5 years. No Gaps shows you
+            the months that are missing.
           </p>
         </div>
         {status === "ready" && (
-          <Button as={Link} className="addresses-page-add" to="/addresses/new">
+          <Link className="btn btn-primary addresses-page-add" to="/addresses/new">
             + Add address
-          </Button>
+          </Link>
         )}
       </div>
 
@@ -106,6 +117,12 @@ export default function AddressesPage() {
 
       {status === "ready" && (
         <>
+          {deleteFailed && (
+            <Alert variant="danger" className="addresses-page-alert">
+              The address could not be deleted. Try again.
+            </Alert>
+          )}
+          <AddressGapCheck check={check} currentIds={currentIds} endMonths={endMonths} />
           <details className="addresses-page-help">
             <summary>How to use this page</summary>
             <ol>
@@ -118,12 +135,6 @@ export default function AddressesPage() {
               <li>Use Edit or Delete to fix an address.</li>
             </ol>
           </details>
-          {deleteFailed && (
-            <Alert variant="danger" className="addresses-page-alert">
-              The address could not be deleted. Try again.
-            </Alert>
-          )}
-          <AddressGapCheck check={check} />
           <AddressTimeline
             addresses={addresses}
             check={check}

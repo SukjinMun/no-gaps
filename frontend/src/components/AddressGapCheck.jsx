@@ -1,10 +1,16 @@
 import PropTypes from "prop-types";
-import Button from "react-bootstrap/Button";
 import { Link } from "react-router-dom";
-import { formatRange, monthsLabel } from "../utils/addressMonths.js";
+import { formatRange, haveVerb, monthsLabel, monthsSubject } from "../utils/addressMonths.js";
 import "./AddressGapCheck.css";
 
-export default function AddressGapCheck({ check }) {
+const streetLink = (address) => (
+  <Link to={`/addresses/${encodeURIComponent(address._id)}/edit`}>{address.street}</Link>
+);
+
+// A street such as "Elm St." already ends the sentence
+const period = (address) => (address.street.endsWith(".") ? "" : ".");
+
+export default function AddressGapCheck({ check, currentIds, endMonths }) {
   const gapCount = check.gaps.length;
   const overlapCount = check.overlaps.length;
 
@@ -17,6 +23,34 @@ export default function AddressGapCheck({ check }) {
   if (overlapCount > 0) {
     overlapText = `${overlapCount} ${overlapCount === 1 ? "overlap" : "overlaps"}`;
   }
+
+  // An address inside another one needs both of its dates
+  const nextStep = (first, second) => {
+    if (currentIds.includes(first._id)) {
+      return (
+        <>
+          {streetLink(first)} is saved as your current address, so it has no end month. Give it an
+          end month or correct the dates of {streetLink(second)}
+          {period(second)}
+        </>
+      );
+    }
+    if (!currentIds.includes(second._id) && endMonths[second._id] < endMonths[first._id]) {
+      return (
+        <>
+          The dates of {streetLink(second)} lie inside the dates of {streetLink(first)}
+          {period(first)} Correct the dates of {streetLink(second)} or of {streetLink(first)}
+          {period(first)}
+        </>
+      );
+    }
+    return (
+      <>
+        Correct the end month of {streetLink(first)} or the start month of {streetLink(second)}
+        {period(second)}
+      </>
+    );
+  };
 
   return (
     <section className="address-gap-check" aria-label="Gap check">
@@ -35,13 +69,13 @@ export default function AddressGapCheck({ check }) {
           <small>months covered</small>
         </p>
         <p
-          className={`address-gap-check-figure${gapCount > 0 ? " address-gap-check-figure-gaps" : ""}`}
+          className={`address-gap-check-figure ${gapCount > 0 ? "address-gap-check-figure-gaps" : "address-gap-check-figure-ok"}`}
         >
           <strong>{gapText}</strong>
           <small>{monthsLabel(check.totalMonths - check.coveredMonths)} unrecorded</small>
         </p>
         <p
-          className={`address-gap-check-figure${overlapCount > 0 ? " address-gap-check-figure-overlaps" : ""}`}
+          className={`address-gap-check-figure ${overlapCount > 0 ? "address-gap-check-figure-overlaps" : "address-gap-check-figure-ok"}`}
         >
           <strong>{overlapText}</strong>
           <small>{monthsLabel(check.overlapMonths)} at two addresses</small>
@@ -64,32 +98,22 @@ export default function AddressGapCheck({ check }) {
           {check.gaps.map((gap) => (
             <li key={gap.from} className="address-gap-check-gap">
               <span>
-                <strong>{formatRange(gap.from, gap.to)}</strong> · {monthsLabel(gap.months)}{" "}
-                unrecorded
-                {gap.from === check.from && " (start of range)"}
+                <strong>{monthsSubject(gap.from, gap.to, gap.months)}</strong>{" "}
+                {haveVerb(gap.months)} no address. Add the address where you lived then.
               </span>
-              <Button
-                as={Link}
-                variant="outline-secondary"
-                className="address-gap-check-fill"
+              <Link
+                className="btn btn-primary address-gap-check-fill"
                 to={`/addresses/new?start=${encodeURIComponent(gap.from)}&end=${encodeURIComponent(gap.to)}`}
               >
                 Add address for these months
-              </Button>
+              </Link>
             </li>
           ))}
-          {check.overlaps.map((overlap) => (
-            <li
-              key={`${overlap.addresses[0]._id}-${overlap.addresses[1]._id}`}
-              className="address-gap-check-overlap"
-            >
-              <span>
-                <strong>{formatRange(overlap.from, overlap.to)}</strong> ·{" "}
-                {monthsLabel(overlap.months)} at two addresses
-              </span>
-              <small className="address-gap-check-streets">
-                {overlap.addresses.map((address) => address.street).join(" and ")}
-              </small>
+          {check.overlaps.map(({ from, to, months, addresses: [first, second] }) => (
+            <li key={`${first._id}-${second._id}`} className="address-gap-check-overlap">
+              <strong>{monthsSubject(from, to, months)}</strong> {haveVerb(months)} two addresses,{" "}
+              {streetLink(first)} and {streetLink(second)}
+              {period(second)} {nextStep(first, second)}
             </li>
           ))}
         </ul>
@@ -109,4 +133,6 @@ AddressGapCheck.propTypes = {
     overlaps: PropTypes.arrayOf(PropTypes.object).isRequired,
     overlapMonths: PropTypes.number.isRequired,
   }).isRequired,
+  currentIds: PropTypes.arrayOf(PropTypes.string).isRequired,
+  endMonths: PropTypes.objectOf(PropTypes.string).isRequired,
 };

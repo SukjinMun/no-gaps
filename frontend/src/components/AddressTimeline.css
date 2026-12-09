@@ -7,10 +7,9 @@
 
 .address-timeline-header {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 8px 16px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
 }
 
 .address-timeline-heading {
@@ -65,20 +64,25 @@
   justify-content: space-between;
   align-items: center;
   gap: 8px 16px;
-  padding: 12px 20px;
+  padding: 12px 19px;
   background: var(--gap-bg);
   border: 2px dashed var(--gap-border);
   border-radius: var(--radius);
   color: var(--gap-text);
 }
 
-.address-timeline-gap-link {
-  color: var(--gap-text);
-  font-weight: 600;
-}
-
-.address-timeline-gap-link:hover {
-  color: var(--gap-text);
+/* The Bootstrap button takes the shared primary color */
+.address-timeline-gap-fill {
+  --bs-btn-padding-x: 12px;
+  --bs-btn-padding-y: 6px;
+  --bs-btn-border-width: 0;
+  --bs-btn-font-weight: 600;
+  --bs-btn-bg: var(--primary);
+  --bs-btn-hover-bg: var(--primary-dark);
+  --bs-btn-active-bg: var(--primary-dark);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 @media (max-width: 600px) {

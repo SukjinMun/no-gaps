@@ -9,7 +9,7 @@
 
 .register__intro h1 {
   margin: 0 0 8px;
-  font-size: 30px;
+  font-size: 32px;
 }
 
 .register__intro p {
@@ -30,8 +30,8 @@
 .register__alert {
   margin: 0;
   background: var(--danger-bg);
-  color: #58151c;
-  border: 1px solid #f1aeb5;
+  color: var(--danger-text);
+  border: 1px solid var(--danger-border);
   border-radius: 6px;
   padding: 10px 14px;
 }
@@ -74,18 +74,21 @@
   border: 0;
   border-radius: 6px;
   background: var(--primary);
-  color: #ffffff;
+  color: var(--on-primary);
   font-weight: 600;
   cursor: pointer;
 }
 
-.register__login {
-  margin: 0;
-  text-align: center;
-  color: var(--muted);
+.register__submit:hover:not(:disabled) {
+  background: var(--primary-dark);
 }
 
 .register__submit:disabled {
   opacity: 0.65;
   cursor: wait;
+}
+
+.register__login {
+  margin: 0;
+  color: var(--muted);
 }

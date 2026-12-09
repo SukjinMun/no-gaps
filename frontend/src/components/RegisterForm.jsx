@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 import { registerUser } from "../api/authApi.js";
@@ -10,6 +10,13 @@ export default function RegisterForm({ onRegistered }) {
   const [confirm, setConfirm] = useState("");
   const [errors, setErrors] = useState({});
   const [saving, setSaving] = useState(false);
+  const form = useRef(null);
+  const fieldErrors = Object.keys(errors).filter((name) => name !== "form").length;
+
+  // The disabled button lost the focus, so it goes to the first marked box.
+  useEffect(() => {
+    form.current.querySelector('[aria-invalid="true"]')?.focus();
+  }, [errors]);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -37,10 +44,11 @@ export default function RegisterForm({ onRegistered }) {
         </p>
       </div>
 
-      <form className="register__card" onSubmit={handleSubmit} noValidate>
-        {errors.form && (
+      <form className="register__card" onSubmit={handleSubmit} noValidate ref={form}>
+        {(errors.form || fieldErrors > 0) && (
           <p role="alert" className="register__alert">
-            {errors.form}
+            {errors.form ??
+              `Please fix ${fieldErrors} field${fieldErrors === 1 ? "" : "s"} before you create your account.`}
           </p>
         )}
 

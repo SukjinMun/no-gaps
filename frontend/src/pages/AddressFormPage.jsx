@@ -39,6 +39,33 @@ export default function AddressFormPage() {
   );
   const [status, setStatus] = useState(id ? "loading" : "ready");
   const [errors, setErrors] = useState({});
+  // The form waits for this list, so it can ask before a second current address
+  const [otherCurrent, setOtherCurrent] = useState(null);
+
+  // The form opens at its top, not at the scroll position of the page before.
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, []);
+
+  useEffect(() => {
+    const loadCurrent = async () => {
+      let current = [];
+      try {
+        const res = await fetch("/api/addresses");
+        if (res.ok) {
+          const data = await res.json();
+          current = data.addresses
+            .filter((other) => other.current && other._id !== id)
+            .map((other) => other.street);
+        }
+      } catch (error) {
+        console.error("Failed to load the current address:", error);
+      }
+      setOtherCurrent(current);
+    };
+
+    loadCurrent();
+  }, [id]);
 
   useEffect(() => {
     if (!id) {
@@ -105,7 +132,9 @@ export default function AddressFormPage() {
       </Link>
       <h1>{id ? "Edit address" : "Add address"}</h1>
 
-      {status === "loading" && <p role="status">Loading address...</p>}
+      {(status === "loading" || (status === "ready" && !otherCurrent)) && (
+        <p role="status">Loading address...</p>
+      )}
       {status === "login" && (
         <p>
           Please{" "}
@@ -121,11 +150,12 @@ export default function AddressFormPage() {
           The address could not be loaded. Try again.
         </Alert>
       )}
-      {status === "ready" && (
+      {status === "ready" && otherCurrent && (
         <div className="address-form-page-card">
           <AddressForm
             initialAddress={address}
             errors={errors}
+            otherCurrent={otherCurrent}
             submitLabel={id ? "Save changes" : "Save address"}
             onSave={saveAddress}
           />

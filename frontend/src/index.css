@@ -16,14 +16,28 @@
   --gap-border: #e0c46b;
   --covered: #198754;
   --explained: #055160;
-  --work: #0b5ed7;
-  --school: #198754;
+  --work: var(--primary);
+  --school: var(--covered);
   --other: #0aa2c0;
   --gap-fill: #ffd966;
   --radius: 8px;
   --bar-bg: #1e293b;
   --bar-text: #ffffff;
   --bar-muted: #cbd5e1;
+  --primary-bg: #e7f1ff;
+  --on-primary: #ffffff;
+  --danger-text: #58151c;
+  --danger-border: #f1aeb5;
+  --success-bg: #d1e7dd;
+  --success-text: #0a3622;
+  --success-border: #a3cfbb;
+  --button-border: #adb5bd;
+  --disabled-bg: #e9ecef;
+  --focus: var(--primary-dark);
+  --focus-on-dark: #86b7fe;
+  --font-text:
+    "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-title: Merriweather, Georgia, "Times New Roman", serif;
 }
 
 /* Bootstrap loads first. These rules keep the browser defaults that the shared pages rely on. */
@@ -74,20 +88,18 @@ input {
   padding: revert;
 }
 
+/* Month boxes then match the height of the text boxes. */
+::-webkit-datetime-edit-fields-wrapper {
+  padding-block: 0;
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    "Helvetica Neue",
-    Arial,
-    sans-serif;
+  font-family: var(--font-text);
   color: var(--text);
   background: var(--page);
   line-height: 1.5;
@@ -115,7 +127,35 @@ textarea {
   font: inherit;
 }
 
+h1,
+h2 {
+  font-family: var(--font-title);
+}
+
+/* A hint inside a heading keeps the text font. */
+h2 span {
+  font-family: var(--font-text);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--primary);
+}
+
 :focus-visible {
-  outline: 3px solid #86b7fe;
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
+}
+
+/* Bootstrap gives its buttons and boxes a faint glow instead of an outline. */
+.btn:focus-visible,
+.form-control:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* The page title takes the focus after a page change and shows no mark. */
+h1[tabindex="-1"]:focus-visible {
+  outline: none;
 }

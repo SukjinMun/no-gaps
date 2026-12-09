@@ -8,7 +8,6 @@
   max-width: 1040px;
   margin: 0 auto;
   padding: 16px;
-  text-align: center;
 }
 
 .footer__line,
@@ -19,6 +18,7 @@
 .footer__brand {
   margin-right: 8px;
   color: var(--bar-text);
+  font-family: var(--font-title);
   font-weight: 700;
   font-size: 20px;
 }
