@@ -142,11 +142,13 @@ the Start, Addresses and address form pages, the logo, the titles and the cards 
 
 ## Accessibility
 
-The focus mark is the outline that shows which control the keyboard will use. The final app draws
-the focus mark as a dark blue outline 3 pixels wide, and on the dark top bar the outline is light
-blue. The contrast ratio of the focus mark against its background is between 7.01 and 9.36,
-compared with 1.41 to 2.15 in Project 3. The Web Content Accessibility Guidelines ask for a
-contrast ratio of at least 3.
+The focus mark is the outline that shows which control the keyboard will use. On light backgrounds
+the final app draws the focus mark as a dark blue outline 3 pixels wide, and on the dark top bar
+the outline is light blue. Every focus mark of the final app has a contrast ratio between 7.01 and
+9.36 against its background, while the Web Content Accessibility Guidelines ask for at least 3. In
+Project 3 focus marks on light backgrounds were a light blue outline and pale Bootstrap rings
+around inputs and buttons, with a contrast ratio between 1.41 and 2.15. On the dark top bar,
+Project 3 already had a light blue outline with a contrast ratio of 7.12.
 
 The link **Skip to main content** comes first in the Tab order of every page. The skip link appears
 when it has the focus and moves the focus past the top bar to the main heading. In Project 3 every
@@ -165,8 +167,9 @@ Schools page.
 
 The timeline bar on Jobs & Schools has one button for each run of months with the same entries.
 First, the timeline bar cuts off the focus mark of those buttons. Second, after **Save activity**
-and **Yes, delete** on Jobs & Schools, the keyboard focus moves to the page body. Because focus
-moves to the page body, the next press of Tab starts again at the top of the page.
+and **Yes, delete** on Jobs & Schools, the keyboard focus moves to the page body, so no control
+shows the focus mark. In the script, the next press of Tab went to a control near the place of the
+action.
 
 A state is one page in one condition, such as a form that shows its error messages. The
 accessibility checker axe-core 4.14.1 tested 27 states covering every page of the final app. Of
