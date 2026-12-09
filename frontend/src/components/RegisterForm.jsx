@@ -48,7 +48,7 @@ export default function RegisterForm({ onRegistered }) {
         {(errors.form || fieldErrors > 0) && (
           <p role="alert" className="register__alert">
             {errors.form ??
-              `Please fix ${fieldErrors} field${fieldErrors === 1 ? "" : "s"} before saving.`}
+              `Please fix ${fieldErrors} field${fieldErrors === 1 ? "" : "s"} before you create your account.`}
           </p>
         )}
 

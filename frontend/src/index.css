@@ -31,11 +31,9 @@
   --success-bg: #d1e7dd;
   --success-text: #0a3622;
   --success-border: #a3cfbb;
-  --explained-bg: #cff4fc;
   --button-border: #adb5bd;
   --disabled-bg: #e9ecef;
-  --gap-button-border: #c9a227;
-  --focus: #084298;
+  --focus: var(--primary-dark);
   --focus-on-dark: #86b7fe;
   --font-text:
     "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -132,6 +130,11 @@ textarea {
 h1,
 h2 {
   font-family: var(--font-title);
+}
+
+/* A hint inside a heading keeps the text font. */
+h2 span {
+  font-family: var(--font-text);
 }
 
 input[type="checkbox"],

@@ -13,11 +13,12 @@ export default function AddressForm({ initialAddress, errors, otherCurrent, subm
   const [asking, setAsking] = useState(false);
   const form = useRef(null);
   const currentBox = useRef(null);
+  const alertBox = useRef(null);
   const errorCount = Object.keys(errors).length;
 
-  // The save button is disabled while it has focus, so focus goes to the first marked box.
+  // The disabled save button loses focus, so it goes to the first marked box or the message.
   useEffect(() => {
-    form.current.querySelector('[aria-invalid="true"]')?.focus();
+    (form.current.querySelector('[aria-invalid="true"]') ?? alertBox.current)?.focus();
   }, [errors]);
 
   const onChange = (event) => {
@@ -50,7 +51,7 @@ export default function AddressForm({ initialAddress, errors, otherCurrent, subm
   return (
     <Form noValidate onSubmit={onSubmit} className="address-form" ref={form}>
       {errorCount > 0 && (
-        <Alert variant="danger" className="address-form-alert">
+        <Alert variant="danger" className="address-form-alert" ref={alertBox} tabIndex={-1}>
           {errors.form ??
             `Please fix ${errorCount} ${errorCount === 1 ? "field" : "fields"} before saving.`}
         </Alert>
@@ -114,6 +115,23 @@ export default function AddressForm({ initialAddress, errors, otherCurrent, subm
         />
       </div>
 
+      <div>
+        <label className="address-form-choice">
+          <input
+            type="checkbox"
+            name="current"
+            checked={address.current}
+            onChange={onChange}
+            autoComplete="off"
+            ref={currentBox}
+          />
+          <span>I live here now (no end month)</span>
+        </label>
+        <p className="address-form-hint">
+          Dates use month and year. The start and end months both count as covered.
+        </p>
+      </div>
+
       <div className="address-form-row">
         <AddressField
           label="Start month"
@@ -138,23 +156,6 @@ export default function AddressForm({ initialAddress, errors, otherCurrent, subm
           min={address.startMonth}
           disabled={address.current}
         />
-      </div>
-
-      <div>
-        <label className="address-form-choice">
-          <input
-            type="checkbox"
-            name="current"
-            checked={address.current}
-            onChange={onChange}
-            autoComplete="off"
-            ref={currentBox}
-          />
-          <span>I live here now (no end month)</span>
-        </label>
-        <p className="address-form-hint">
-          Dates use month and year. The start and end months both count as covered.
-        </p>
       </div>
 
       <fieldset className="address-form-landlord">

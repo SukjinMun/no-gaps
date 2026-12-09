@@ -5,11 +5,19 @@
   color: var(--muted);
 }
 
+/* Shown over the top bar, so the page does not move when it gets the focus. */
 .app__skip {
-  align-self: flex-start;
-  margin: 8px 16px;
+  position: absolute;
+  top: 8px;
+  left: 16px;
+  z-index: 1;
   padding: 8px 12px;
+  background: var(--surface);
   font-weight: 600;
+}
+
+.app__skip:focus-visible {
+  outline-color: var(--focus-on-dark);
 }
 
 /* Hidden until it has the focus. */
@@ -28,9 +36,4 @@
 .app__main {
   display: flex;
   flex-direction: column;
-}
-
-/* The content area takes the focus only as a starting point, so it shows no mark. */
-.app__main:focus {
-  outline: none;
 }

@@ -122,6 +122,7 @@
   background: var(--danger-bg);
   border: 1px solid var(--danger-border);
   color: var(--danger-text);
+  overflow-wrap: anywhere;
 }
 
 /* The Bootstrap button takes the shared primary color */

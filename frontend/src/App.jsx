@@ -46,12 +46,21 @@ export default function App() {
       .finally(() => setChecking(false));
   }, []);
 
+  // Focusable only while focused, so a later click on text does not bring the focus back.
+  const focusHeading = () => {
+    const heading = mainContent.current.querySelector("h1");
+    if (!heading) return;
+    heading.setAttribute("tabindex", "-1");
+    heading.focus();
+    heading.addEventListener("blur", () => heading.removeAttribute("tabindex"), { once: true });
+  };
+
   useEffect(() => {
     const title = PAGE_TITLES.find(([path]) => matchPath(path, pathname))?.[1];
     document.title = title ? `${title} | No Gaps` : "No Gaps";
     // Redirects and the first page (shown after the session check) leave the focus at the top.
     if (navigationType === "REPLACE" || !mainContent.current) return;
-    if (!mainContent.current.contains(document.activeElement)) mainContent.current.focus();
+    if (!mainContent.current.contains(document.activeElement)) focusHeading();
   }, [pathname, navigationType]);
 
   async function handleLogOut() {
@@ -74,13 +83,13 @@ export default function App() {
         href="#main-content"
         onClick={(event) => {
           event.preventDefault();
-          mainContent.current.focus();
+          focusHeading();
         }}
       >
         Skip to main content
       </a>
       <NavBar username={user?.username} onLogOut={handleLogOut} />
-      <div id="main-content" className="app__main" ref={mainContent} tabIndex={-1}>
+      <div id="main-content" className="app__main" ref={mainContent}>
         <Routes>
           <Route path="/" element={loggedIn(<StartPage />)} />
           <Route path="/activities" element={loggedIn(<ActivitiesPage />)} />

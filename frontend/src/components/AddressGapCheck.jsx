@@ -7,7 +7,10 @@ const streetLink = (address) => (
   <Link to={`/addresses/${encodeURIComponent(address._id)}/edit`}>{address.street}</Link>
 );
 
-export default function AddressGapCheck({ check, currentIds }) {
+// A street such as "Elm St." already ends the sentence
+const period = (address) => (address.street.endsWith(".") ? "" : ".");
+
+export default function AddressGapCheck({ check, currentIds, endMonths }) {
   const gapCount = check.gaps.length;
   const overlapCount = check.overlaps.length;
 
@@ -20,6 +23,34 @@ export default function AddressGapCheck({ check, currentIds }) {
   if (overlapCount > 0) {
     overlapText = `${overlapCount} ${overlapCount === 1 ? "overlap" : "overlaps"}`;
   }
+
+  // Inside the dates of another address, no single end or start month clears the overlap
+  const nextStep = (first, second) => {
+    if (currentIds.includes(first._id)) {
+      return (
+        <>
+          {streetLink(first)} is saved as your current address, so it has no end month. Give it an
+          end month or correct the dates of {streetLink(second)}
+          {period(second)}
+        </>
+      );
+    }
+    if (!currentIds.includes(second._id) && endMonths[second._id] < endMonths[first._id]) {
+      return (
+        <>
+          The dates of {streetLink(second)} lie inside the dates of {streetLink(first)}
+          {period(first)} Correct the dates of {streetLink(second)} or of {streetLink(first)}
+          {period(first)}
+        </>
+      );
+    }
+    return (
+      <>
+        Correct the end month of {streetLink(first)} or the start month of {streetLink(second)}
+        {period(second)}
+      </>
+    );
+  };
 
   return (
     <section className="address-gap-check" aria-label="Gap check">
@@ -81,18 +112,8 @@ export default function AddressGapCheck({ check, currentIds }) {
           {check.overlaps.map(({ from, to, months, addresses: [first, second] }) => (
             <li key={`${first._id}-${second._id}`} className="address-gap-check-overlap">
               <strong>{monthsSubject(from, to, months)}</strong> {haveVerb(months)} two addresses,{" "}
-              {streetLink(first)} and {streetLink(second)}.{" "}
-              {currentIds.includes(first._id) ? (
-                <>
-                  {streetLink(first)} is saved as your current address, so it has no end month. Give
-                  it an end month or correct the dates of {streetLink(second)}.
-                </>
-              ) : (
-                <>
-                  Correct the end month of {streetLink(first)} or the start month of{" "}
-                  {streetLink(second)}.
-                </>
-              )}
+              {streetLink(first)} and {streetLink(second)}
+              {period(second)} {nextStep(first, second)}
             </li>
           ))}
         </ul>
@@ -113,4 +134,5 @@ AddressGapCheck.propTypes = {
     overlapMonths: PropTypes.number.isRequired,
   }).isRequired,
   currentIds: PropTypes.arrayOf(PropTypes.string).isRequired,
+  endMonths: PropTypes.objectOf(PropTypes.string).isRequired,
 };

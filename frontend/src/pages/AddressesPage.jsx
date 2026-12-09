@@ -9,6 +9,7 @@ export default function AddressesPage() {
   const [addresses, setAddresses] = useState([]);
   const [check, setCheck] = useState(null);
   const [currentIds, setCurrentIds] = useState([]);
+  const [endMonths, setEndMonths] = useState({});
   const [total, setTotal] = useState(0);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("loading");
@@ -33,8 +34,11 @@ export default function AddressesPage() {
       }
       setAddresses(data.addresses);
       if (query === "") {
-        // The check counts every address, so the current ones come from an unfiltered answer
+        // The check counts every address, so these come from an unfiltered answer
         setCurrentIds(data.addresses.filter((address) => address.current).map(({ _id }) => _id));
+        setEndMonths(
+          Object.fromEntries(data.addresses.map(({ _id, endMonth }) => [_id, endMonth])),
+        );
       }
       setCheck(data.check);
       setTotal(data.total);
@@ -59,7 +63,8 @@ export default function AddressesPage() {
       const res = await fetch(`/api/addresses/${encodeURIComponent(id)}`, {
         method: "DELETE",
       });
-      if (!res.ok) {
+      // A second click on Yes, delete finds the address already deleted
+      if (!res.ok && res.status !== 404) {
         throw new Error(`Status ${res.status}`);
       }
     } catch (error) {
@@ -117,7 +122,7 @@ export default function AddressesPage() {
               The address could not be deleted. Try again.
             </Alert>
           )}
-          <AddressGapCheck check={check} currentIds={currentIds} />
+          <AddressGapCheck check={check} currentIds={currentIds} endMonths={endMonths} />
           <details className="addresses-page-help">
             <summary>How to use this page</summary>
             <ol>

@@ -79,11 +79,6 @@
   cursor: pointer;
 }
 
-.register__login {
-  margin: 0;
-  color: var(--muted);
-}
-
 .register__submit:hover:not(:disabled) {
   background: var(--primary-dark);
 }
@@ -91,4 +86,9 @@
 .register__submit:disabled {
   opacity: 0.65;
   cursor: wait;
+}
+
+.register__login {
+  margin: 0;
+  color: var(--muted);
 }
