@@ -24,7 +24,7 @@ export default function AddressGapCheck({ check, currentIds, endMonths }) {
     overlapText = `${overlapCount} ${overlapCount === 1 ? "overlap" : "overlaps"}`;
   }
 
-  // Inside the dates of another address, no single end or start month clears the overlap
+  // An address inside another one needs both of its dates
   const nextStep = (first, second) => {
     if (currentIds.includes(first._id)) {
       return (

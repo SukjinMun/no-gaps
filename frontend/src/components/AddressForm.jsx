@@ -16,7 +16,7 @@ export default function AddressForm({ initialAddress, errors, otherCurrent, subm
   const alertBox = useRef(null);
   const errorCount = Object.keys(errors).length;
 
-  // The disabled save button loses focus, so it goes to the first marked box or the message.
+  // Focus the first box with an error, or the message.
   useEffect(() => {
     (form.current.querySelector('[aria-invalid="true"]') ?? alertBox.current)?.focus();
   }, [errors]);

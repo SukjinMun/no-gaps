@@ -13,15 +13,12 @@ const MONTH_NAMES = [
   "December",
 ];
 
-const formatMonth = (month) => {
-  const [year, monthNumber] = month.split("-");
-  return `${MONTH_NAMES[Number(monthNumber) - 1].slice(0, 3)} ${year}`;
-};
-
 const longMonth = (month) => {
   const [year, monthNumber] = month.split("-");
   return `${MONTH_NAMES[Number(monthNumber) - 1]} ${year}`;
 };
+
+const formatMonth = (month) => longMonth(month).replace(/^(\w{3})\w*/, "$1");
 
 export const formatRange = (from, to) =>
   `${formatMonth(from)} – ${to ? formatMonth(to) : "Present"}`;

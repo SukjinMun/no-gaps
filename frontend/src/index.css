@@ -155,7 +155,7 @@ input[type="radio"] {
   box-shadow: none;
 }
 
-/* The page title takes the focus after a page change. It is not a control, so it shows no mark. */
+/* The page title takes the focus after a page change and shows no mark. */
 h1[tabindex="-1"]:focus-visible {
   outline: none;
 }

@@ -46,7 +46,7 @@ export default function App() {
       .finally(() => setChecking(false));
   }, []);
 
-  // Focusable only while focused, so a later click on text does not bring the focus back.
+  // The title can take the focus only for this moment.
   const focusHeading = () => {
     const heading = mainContent.current.querySelector("h1");
     if (!heading) return;
@@ -58,7 +58,7 @@ export default function App() {
   useEffect(() => {
     const title = PAGE_TITLES.find(([path]) => matchPath(path, pathname))?.[1];
     document.title = title ? `${title} | No Gaps` : "No Gaps";
-    // Redirects and the first page (shown after the session check) leave the focus at the top.
+    // Redirects and the first page keep the focus at the top.
     if (navigationType === "REPLACE" || !mainContent.current) return;
     if (!mainContent.current.contains(document.activeElement)) focusHeading();
   }, [pathname, navigationType]);

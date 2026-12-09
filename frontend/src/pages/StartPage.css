@@ -59,7 +59,7 @@
   text-decoration: none;
 }
 
-/* Keeps the text light: a:hover in index.css would make it dark on the dark fill. */
+/* a:hover in index.css would make the text dark. */
 .start-page__open:hover {
   background: var(--primary-dark);
   color: var(--on-primary);
