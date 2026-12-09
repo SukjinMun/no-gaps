@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
 import PropTypes from "prop-types";
 import Form from "react-bootstrap/Form";
 import { Link } from "react-router-dom";
@@ -7,6 +7,8 @@ import { formatRange, monthsLabel } from "../utils/addressMonths.js";
 import "./AddressTimeline.css";
 
 export default function AddressTimeline({ addresses, check, total, query, setQuery, onDelete }) {
+  const title = useRef(null);
+
   const rows = useMemo(() => {
     const merged = [
       ...addresses.map((address) => ({ start: address.startMonth, address })),
@@ -20,9 +22,20 @@ export default function AddressTimeline({ addresses, check, total, query, setQue
   const isOverlapping = (id) =>
     check.overlaps.some((overlap) => overlap.addresses.some((address) => address._id === id));
 
+  const deleteAddress = async (id) => {
+    // The deleted card took the focus with it
+    if (await onDelete(id)) {
+      title.current.focus();
+    }
+  };
+
   const renderCard = (address) => (
     <li key={address._id}>
-      <AddressCard address={address} overlapping={isOverlapping(address._id)} onDelete={onDelete} />
+      <AddressCard
+        address={address}
+        overlapping={isOverlapping(address._id)}
+        onDelete={deleteAddress}
+      />
     </li>
   );
 
@@ -30,7 +43,9 @@ export default function AddressTimeline({ addresses, check, total, query, setQue
     <section className="address-timeline" aria-label="Timeline">
       <div className="address-timeline-header">
         <div className="address-timeline-heading">
-          <h2 className="address-timeline-title">Timeline</h2>
+          <h2 className="address-timeline-title" ref={title} tabIndex={-1}>
+            Timeline
+          </h2>
           <span className="address-timeline-hint">· newest first</span>
         </div>
         {total > 0 && (
@@ -79,10 +94,10 @@ export default function AddressTimeline({ addresses, check, total, query, setQue
                   {row.gap.from === check.from && " (start of range)"}
                 </span>
                 <Link
-                  className="address-timeline-gap-link"
+                  className="btn btn-primary address-timeline-gap-fill"
                   to={`/addresses/new?start=${encodeURIComponent(row.gap.from)}&end=${encodeURIComponent(row.gap.to)}`}
                 >
-                  Add an address here
+                  Add address for these months
                 </Link>
               </li>
             ),

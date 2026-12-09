@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import Badge from "react-bootstrap/Badge";
 import Button from "react-bootstrap/Button";
@@ -8,6 +8,23 @@ import "./AddressCard.css";
 
 export default function AddressCard({ address, overlapping, onDelete }) {
   const [confirming, setConfirming] = useState(false);
+  const cancelButton = useRef(null);
+  const deleteButton = useRef(null);
+  const cancelled = useRef(false);
+
+  useEffect(() => {
+    if (confirming) {
+      cancelButton.current.focus();
+    } else if (cancelled.current) {
+      cancelled.current = false;
+      deleteButton.current.focus();
+    }
+  }, [confirming]);
+
+  const cancelDelete = () => {
+    cancelled.current = true;
+    setConfirming(false);
+  };
 
   const stateAndZip = [address.state, address.zip].filter(Boolean).join(" ");
   let place = [address.city, stateAndZip].filter(Boolean).join(", ");
@@ -52,7 +69,11 @@ export default function AddressCard({ address, overlapping, onDelete }) {
 
       <div className="address-card-actions">
         {confirming ? (
-          <>
+          <div
+            className="address-card-question"
+            role="group"
+            aria-label={`Delete ${address.street}?`}
+          >
             <span className="address-card-confirm">Delete this address?</span>
             <Button
               variant="danger"
@@ -62,25 +83,25 @@ export default function AddressCard({ address, overlapping, onDelete }) {
               Yes, delete
             </Button>
             <Button
+              ref={cancelButton}
               variant="outline-secondary"
               className="address-card-button"
-              onClick={() => setConfirming(false)}
+              onClick={cancelDelete}
             >
               Cancel
             </Button>
-          </>
+          </div>
         ) : (
           <>
-            <Button
-              as={Link}
-              variant="outline-primary"
-              className="address-card-button address-card-button-edit"
+            <Link
+              className="btn btn-outline-primary address-card-button address-card-button-edit"
               to={`/addresses/${encodeURIComponent(address._id)}/edit`}
               aria-label={`Edit ${address.street}`}
             >
               Edit
-            </Button>
+            </Link>
             <Button
+              ref={deleteButton}
               variant="outline-danger"
               className="address-card-button address-card-button-danger"
               aria-label={`Delete ${address.street}`}
