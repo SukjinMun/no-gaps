@@ -154,3 +154,8 @@ input[type="radio"] {
   outline-offset: 2px;
   box-shadow: none;
 }
+
+/* The page title takes the focus after a page change. It is not a control, so it shows no mark. */
+h1[tabindex="-1"]:focus-visible {
+  outline: none;
+}
