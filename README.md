@@ -5,7 +5,7 @@ each with a check that flags the months you haven't recorded.
 
 ![The Addresses page shows its Gap check and a timeline of three addresses in Boston.](docs/final/addresses.png)
 
-![Jobs & Schools page showing the 10-year timeline, the gap check and the list](docs/screenshot.gif)
+![The Jobs & Schools page shows the 10-year timeline, the Gap check and the list.](docs/final/jobs-schools.png)
 
 ## Authors
 
@@ -21,7 +21,10 @@ of the brand link.
 
 The final project is the last project of the course, and it improves Project 3 in design,
 accessibility and usability. For the final project, Suk also changed the login and registration
-forms, the top bar, the footer and the colors.
+forms, the top bar, the footer and the colors. Suk also corrected the Jobs & Schools page after his
+keyboard and Lighthouse checks. Those corrections are the width of the page, the hover colors of its
+buttons, its gap button, the focus mark and the width of the buttons of its timeline bar, the order
+of the Gap check figures in the HTML and the place of the keyboard focus after an action.
 
 ## Class
 
@@ -48,12 +51,12 @@ The app organizes what you enter; it doesn't verify it.
 
 Project 3 is the version of No Gaps before the final project, and the final app is the version after
 the final project. Suk Jin Mun tested the address pages of Project 3 with three participants who
-each
-did three tasks, and the study found nine issues. The final app changes eight of the nine issues,
+each did three tasks, and the study found nine issues. The final app changes eight of the nine issues,
 while the ninth issue is that the app is in English only and gets no change. One of those eight
 issues was that in Project 3 the app opened the Jobs & Schools page after login, so the final app
 opens a Start page instead. [docs/USABILITY.md](docs/USABILITY.md) lists the nine issues, the eight
-changes and seven pictures of the app before and after.
+changes and seven pictures of the app before and after. The same file lists fifteen smaller remarks
+of the participants and what the final app does for each.
 
 ## Demo
 
@@ -74,12 +77,12 @@ other app.
 
 Demo accounts (password `nogaps-demo`):
 
-| Account          | Jobs & Schools                                                                                                                             | Addresses                           |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------- |
-| `demo.gaps`      | A 3-month gap at the start of the 10-year range (Dec 2016 to Feb 2017 as of November 2026), a 3-month gap and an 18-month explained period | A 3-month gap and a 2-month overlap |
-| `demo.complete`  | No gaps; school and a part-time job overlap                                                                                                | No gaps and no overlaps             |
-| `demo.explained` | A break covered by an explained period                                                                                                     | No gaps and a 3-month overlap       |
-| `demo.empty`     | An empty history                                                                                                                           | An empty history                    |
+| Account          | Jobs & Schools                                                                                                                                                         | Addresses                           |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| `demo.gaps`      | A gap at the start of the 10-year range that gets one month shorter each month (Jan 2017 to Feb 2017 in December 2026), a 3-month gap and an 18-month explained period | A 3-month gap and a 2-month overlap |
+| `demo.complete`  | No gaps; school and a part-time job overlap                                                                                                                            | No gaps and no overlaps             |
+| `demo.explained` | A break covered by an explained period                                                                                                                                 | No gaps and a 3-month overlap       |
+| `demo.empty`     | An empty history                                                                                                                                                       | An empty history                    |
 
 ## How to use
 
@@ -123,9 +126,13 @@ scheme for its palette. The main color is the blue `#0b5ed7` at hue 216, and its
 yellow `#ffd966` at hue 45. Those two hues lie 171 degrees apart on the color wheel, close to the
 180 degrees of opposite sides.
 
+No Gaps is a tool for official paperwork, so the main color is a calm blue. Its complement yellow
+marks only what is missing, a gap, and red marks only a problem, such as an overlap, a delete or an
+error. So the colors of a page show at once what still needs work.
+
 The dark slate `#1e293b` of the top bar and the footer is a dark shade of the main blue. Green, red
-and the grays come from Bootstrap 5, and all colors appear as variables at the top of
-`frontend/src/index.css`.
+and the grays come from Bootstrap 5, and the colors are variables at the top of
+`frontend/src/index.css`. A few files of the Jobs & Schools page write the same values directly.
 
 | Color                    | Value                           | Meaning                                                                                 |
 | ------------------------ | ------------------------------- | --------------------------------------------------------------------------------------- |
@@ -138,14 +145,18 @@ and the grays come from Bootstrap 5, and all colors appear as variables at the t
 ### Layout
 
 The Addresses page puts its title at the top left and the Gap check above the list of addresses. On
-the Start, Addresses and address form pages, the logo, the titles and the cards share one left edge.
+every page, the logo, the titles and the cards share one left edge. In Project 3 the Jobs & Schools
+page was narrower than the other pages and its buttons did not change color under the mouse, and
+the final app corrects both.
 
 ## Accessibility
 
 The focus mark is the outline that shows which control the keyboard will use. On light backgrounds
 the final app draws the focus mark as a dark blue outline 3 pixels wide, and on the dark top bar
-the outline is light blue. Every focus mark of the final app has a contrast ratio between 7.01 and
-9.36 against its background, while the Web Content Accessibility Guidelines ask for at least 3. In
+the outline is light blue. These focus marks have a contrast ratio between 7.01 and 9.36 against
+their background, while the Web Content Accessibility Guidelines ask for at least 3. A button of the
+timeline bar on Jobs & Schools draws its focus mark inside the button, a dark line with a white line
+beside it. In
 Project 3 focus marks on light backgrounds were a light blue outline and pale Bootstrap rings
 around inputs and buttons, with a contrast ratio between 1.41 and 2.15. On the dark top bar,
 Project 3 already had a light blue outline with a contrast ratio of 7.12.
@@ -160,16 +171,17 @@ main heading of that page. The address form is the exception, and its cursor sta
 Each page uses its main heading as its only `h1` element and skips no heading level. In the HTML of
 each page, the `header` with the `nav` comes first, then the `main` and then the `footer`.
 
-A script did every task of the final app with real key presses and no mouse. A step fails when the
-script cannot do the step with the keyboard, and a fault is a problem that the script saw while the
-step still worked. None of the 498 steps failed, but the script recorded two faults on the Jobs &
-Schools page.
+A script did every task of the final app with the keyboard and no mouse. One step of the script is
+one key press, one typed word or one check of where the keyboard focus is after an action. A task
+fails when the script cannot do the task with the keyboard, and no task failed in the 517 steps.
 
-The timeline bar on Jobs & Schools has one button for each run of months with the same entries.
-First, the timeline bar cuts off the focus mark of those buttons. Second, after **Save activity**
-and **Yes, delete** on Jobs & Schools, the keyboard focus moves to the page body, so no control
-shows the focus mark. In the script, the next press of Tab went to a control near the place of the
-action.
+In Project 3 the same script recorded two faults on the Jobs & Schools page, and the final app
+corrects both. The timeline bar on Jobs & Schools has one button for each run of months with the
+same entries. First, the timeline bar cut off the focus mark of those buttons, so the final app
+draws that focus mark inside the button. Second, after **Save activity** and **Yes, delete** the
+keyboard focus moved to the page body, so the final app moves the focus to the title of the list.
+When the activity form opens, the focus now moves to the title of the form, and the delete question
+opens with the focus on **Cancel**.
 
 A state is one page in one condition, such as a form that shows its error messages. The
 accessibility checker axe-core 4.14.1 tested 27 states covering every page of the final app. Of
@@ -178,13 +190,13 @@ pixels wide. An incomplete result is a check that axe-core cannot decide and lea
 The checker found 0 violations and 0 incomplete results in the 27 states, and Project 3 also had 0
 violations in axe-core.
 
-In Lighthouse 13.7.0 the highest accessibility score is 100, and the login, Create account, Start
-and address pages got 100 on desktop and on mobile. Jobs & Schools is the only other page of the
-app, and Lighthouse gave that page 96 because some buttons of its timeline bar are narrower than
-24 pixels. The check for buttons narrower than 24 pixels is off by default in axe-core 4.14.1 and
-on in Lighthouse. In Project 3 Lighthouse gave the same scores of 100 to the login, Create account
-and address pages and 96 to Jobs & Schools. Because both versions got the same scores, Lighthouse
-does not show the three accessibility changes in the focus mark, skip link and browser tab titles.
+In Lighthouse 13.7.0 the highest accessibility score is 100, and every page of the final app got
+100 on desktop and on mobile. In Project 3 Lighthouse gave 100 to the login, Create account and
+address pages and 96 to Jobs & Schools, because some buttons of its timeline bar were narrower than
+24 pixels. In the final app no button of the timeline bar is narrower than 24 pixels. The check for
+buttons narrower than 24 pixels is off by default in axe-core 4.14.1 and on in Lighthouse.
+Lighthouse does not show the accessibility changes in the focus mark, the skip link and the browser
+tab titles, because the address pages had 100 in both versions.
 
 To repeat the axe test, log in as `demo.gaps` and scan each page with the browser extension axe
 DevTools. The axe-core numbers above come from axe-core 4.14.1 on a local copy of the final app,
@@ -315,6 +327,10 @@ Where each rubric item is in this repository.
 [MIT](LICENSE)
 
 ## Code freeze
+
+The final project is due on 2026.12.16 at 2:59 am ET.
+
+- Suk Jin Mun's last code commit of the final project is 5dab135 of 2026.12.14.
 
 The code freeze of Project 3 was on 2026.11.17 at 2:59 am ET.
 

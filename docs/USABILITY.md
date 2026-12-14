@@ -6,7 +6,8 @@ after the final project. I am Suk Jin Mun, and this file covers my part of the s
 pages of Project 3.
 
 I tested the address pages with three participants who each did three tasks on Project 3 to find
-usability issues. My three sessions found nine issues, and the final app changes eight of them.
+usability issues. My three sessions found nine issues, and the final app changes eight of them. The final app also
+answers fifteen smaller remarks of the participants.
 Alejandra Aimee Rivas Montes is my project partner, and her part is the study of the Jobs & Schools
 pages with three
 participants.
@@ -136,13 +137,44 @@ the final app, every box of the address form asks the browser to offer no saved 
 Participant 3 said that the English of the app made task 1 harder. I made no change in the final
 app, because adding a second language would change the text of every page and every server message.
 
+### Smaller remarks
+
+The nine issues are the problems that stopped a participant, cost time or came with a request for a
+change. The sessions also had smaller remarks and short moments of doubt, and the final app answers
+each of them with a small change.
+
+| What a participant said or did                                                                                                                | What the final app does                                                                                                                                             |
+| --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Participant 1 asked how the app had the addresses of the practice account.                                                                    | The top of the Addresses page says that the list shows only the addresses saved in the account.                                                                     |
+| Participants 1 and 3 asked for an explanation when the app opens.                                                                             | The Start page says in two sentences what No Gaps keeps and shows.                                                                                                  |
+| Participant 2 did not read the sentence on the login page.                                                                                    | The sentences of the login page and of the Create account page are larger and darker.                                                                               |
+| Participant 3 needed more than 30 seconds to type the password.                                                                               | The login page has the checkbox **Show password**.                                                                                                                  |
+| The browser of Participant 1 showed the login page again after the first login, and the recording does not show why.                          | After **Log out** the login page says that the user is logged out.                                                                                                  |
+| Participant 2 asked where **Addresses** is.                                                                                                   | The links of the top bar are bold, and the Start page has one card for each part.                                                                                   |
+| Participant 1 asked if the yellow row is a gap, and Participant 3 named only one of its two months.                                           | The yellow row of the timeline is a full sentence with both month names, like the yellow row of the Gap check.                                                      |
+| I spelled the short month name Apr for Participant 3.                                                                                         | The address cards and the Gap check show full month names.                                                                                                          |
+| Participant 3 moved the pointer over the card Center for about 15 seconds before selecting **Edit**.                                          | A card whose months overlap another address says so and names **Edit** as the next step.                                                                            |
+| Participant 2 waited at the empty form and then went to **City** first.                                                                       | The form says to fill the boxes from top to bottom, and **Street address** has an example. A form that opens from a gap says that the months are already filled in. |
+| Participant 2 asked for a mark that shows the order of the boxes.                                                                             | The same sentence at the top of the form gives the order, and each box to fill says required.                                                                       |
+| Participant 2 went to **Start month** to change the month of the move out.                                                                    | **Start month** says "The month you moved in." and **End month** says "The month you moved out."                                                                    |
+| Participant 1 said "It's not letting me" at the gray **End month**, and Participant 2 said that the month was changed while the box was gray. | The gray box is empty, and the line under it says to uncheck **I live here now** to enter an end month.                                                             |
+| Participant 3 asked whether to save, and I told Participant 2 to save.                                                                        | A line above the button says that nothing is saved until the user selects **Save address** or **Save changes**.                                                     |
+| In all three sessions I had to say that the save worked.                                                                                      | After a save the Addresses page shows a green message with the street name.                                                                                         |
+
+Four remarks get no change. Participant 1 wished that the Addresses page opened first, but the app
+has two parts, so the Start page opens first and Addresses is one click away. Participant 3 typed
+the username with a keyboard language other than English, and a web page cannot change the keyboard
+language. Participant 3 saved the city with a spelling mistake, and the app keeps what the user
+types because **Edit** corrects it. Participant 2 read "last 10 years" on the Jobs & Schools page
+while the task was about 5 years, and the Start page now sends a user to the right part first.
+
 ### Other changes
 
 The final app also adds two fonts, a skip link and a browser tab title for each page, and these
-three changes do not come from the study. The [Design](../README.md#design) and
-[Accessibility](../README.md#accessibility) sections of the README describe those three changes,
-give the contrast of the new focus mark and give the axe-core, Lighthouse and keyboard test
-results.
+three changes do not come from the study. My keyboard and Lighthouse checks also found faults on
+the Jobs & Schools page, and the final app corrects them. The [Design](../README.md#design) and
+[Accessibility](../README.md#accessibility) sections of the README describe those changes, give the
+contrast of the new focus mark and give the axe-core, Lighthouse and keyboard test results.
 
 ### Limits of the study
 
