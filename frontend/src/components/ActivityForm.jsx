@@ -1,6 +1,7 @@
 import { useState } from "react";
 import PropTypes from "prop-types";
 import Field from "./Field.jsx";
+import MonthYearFieldset from "./MonthYearFieldset.jsx";
 import { activityShape } from "../utils/activityShape.js";
 import "./ActivityForm.css";
 
@@ -120,38 +121,33 @@ export default function ActivityForm({ initialActivity, onSave, onCancel }) {
         </div>
 
         <div className="activity-form__row">
-          <Field id="startMonth" label="Start month" error={errors.startMonth}>
-            <input
-              id="startMonth"
-              name="startMonth"
-              type="month"
-              placeholder="YYYY-MM"
-              value={values.startMonth}
-              onChange={(e) => setField("startMonth", e.target.value)}
-            />
-          </Field>
-          <Field id="endMonth" label="End month" error={errors.endMonth}>
-            <input
-              id="endMonth"
-              name="endMonth"
-              type="month"
-              placeholder="YYYY-MM"
-              value={values.isCurrent ? "" : values.endMonth}
-              disabled={values.isCurrent}
-              onChange={(e) => setField("endMonth", e.target.value)}
-            />
-          </Field>
+          <MonthYearFieldset
+            id="startMonth"
+            legend="Start date"
+            value={values.startMonth}
+            onChange={(value) => setField("startMonth", value)}
+            error={errors.startMonth}
+          />
+          <MonthYearFieldset
+            id="endMonth"
+            legend="End date"
+            value={values.endMonth}
+            onChange={(value) => setField("endMonth", value)}
+            error={errors.endMonth}
+            disabled={values.isCurrent}
+          >
+            <label className="activity-form__choice">
+              <input
+                type="checkbox"
+                name="isCurrent"
+                checked={values.isCurrent}
+                onChange={(e) => setField("isCurrent", e.target.checked)}
+              />
+              I still work or study here
+            </label>
+          </MonthYearFieldset>
         </div>
 
-        <label className="activity-form__choice">
-          <input
-            type="checkbox"
-            name="isCurrent"
-            checked={values.isCurrent}
-            onChange={(e) => setField("isCurrent", e.target.checked)}
-          />
-          I’m currently doing this (no end month)
-        </label>
         <p className="activity-form__hint">
           Dates use month and year. The start and end months both count as covered.
         </p>
