@@ -141,7 +141,7 @@ app, because adding a second language would change the text of every page and ev
 
 The nine issues are the problems that stopped a participant, cost time or came with a request for a
 change. The sessions also had smaller remarks and short moments of doubt, and the final app answers
-each of them with a small change.
+fifteen of them with a small change.
 
 | What a participant said or did                                                                                                                | What the final app does                                                                                                                                             |
 | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -161,12 +161,19 @@ each of them with a small change.
 | Participant 3 asked whether to save, and I told Participant 2 to save.                                                                        | A line above the button says that nothing is saved until the user selects **Save address** or **Save changes**.                                                     |
 | In all three sessions I had to say that the save worked.                                                                                      | After a save the Addresses page shows a green message with the street name.                                                                                         |
 
-Four remarks get no change. Participant 1 wished that the Addresses page opened first, but the app
+Eight remarks get no change. Participant 1 wished that the Addresses page opened first, but the app
 has two parts, so the Start page opens first and Addresses is one click away. Participant 3 typed
 the username with a keyboard language other than English, and a web page cannot change the keyboard
-language. Participant 3 saved the city with a spelling mistake, and the app keeps what the user
-types because **Edit** corrects it. Participant 2 read "last 10 years" on the Jobs & Schools page
-while the task was about 5 years, and the Start page now sends a user to the right part first.
+language. The browser of Participant 3 showed its own list of saved logins under the Username box,
+and the login boxes keep their autocomplete names because password managers and the Web Content
+Accessibility Guidelines ask for them. Participant 3 selected **Log in** only after I said so, and
+the recording does not show whether the next step was unclear, so the page gets no extra sentence.
+Participant 3 saved the city with a spelling mistake, and the app keeps what the user types because
+**Edit** corrects it. Participant 3 had the pointer on the closed line **How to use this page** and
+did not open it, and the line stays closed because open steps would push the timeline down on every
+visit. Participant 2 asked about the year 2024 while **End month** showed 2023, and the recording
+does not show where that year came from. Participant 2 read "last 10 years" on the Jobs & Schools
+page while the task was about 5 years, and the Start page now sends a user to the right part first.
 
 ### Other changes
 
@@ -185,8 +192,7 @@ tasks 2 and 3 I told participants where to click. I count each place where I hel
 problem of the page.
 
 Participant 1 found both rows in task 1, but I used my own words, said the missing months myself
-and did not ask Participant 1 for the overlap months. That wording weakens the task 1 result because
-the
+and did not ask Participant 1 for the overlap months. That wording weakens the task 1 result because the
 session did not test whether Participant 1 could read the four months.
 
 Participants 2 and 3 saw a picture of the screen for each step in the script, so their sessions do
