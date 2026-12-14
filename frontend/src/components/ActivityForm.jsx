@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import Field from "./Field.jsx";
 import { activityShape } from "../utils/activityShape.js";
@@ -35,6 +35,19 @@ export default function ActivityForm({ initialActivity, onSave, onCancel }) {
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState("");
   const [saving, setSaving] = useState(false);
+  const form = useRef(null);
+  const heading = useRef(null);
+
+  // The form opens further down the page, so the keyboard focus goes to its title.
+  useEffect(() => {
+    heading.current.focus({ preventScroll: true });
+  }, []);
+
+  // The disabled Save button lost the focus, so it goes to the first marked box.
+  useEffect(() => {
+    if (!formError) return;
+    (form.current.querySelector('[aria-invalid="true"]') ?? heading.current).focus();
+  }, [errors, formError]);
 
   const isEditing = Boolean(initialActivity?._id);
   const labels = LABELS[values.type];
@@ -65,9 +78,11 @@ export default function ActivityForm({ initialActivity, onSave, onCancel }) {
 
   return (
     <section className="activity-form" aria-labelledby="form-title">
-      <h2 id="form-title">{isEditing ? "Edit activity" : "Add activity"}</h2>
+      <h2 id="form-title" ref={heading} tabIndex={-1}>
+        {isEditing ? "Edit activity" : "Add activity"}
+      </h2>
 
-      <form className="activity-form__card" onSubmit={handleSubmit} noValidate>
+      <form className="activity-form__card" onSubmit={handleSubmit} noValidate ref={form}>
         {formError && (
           <div role="alert" className="activity-form__alert">
             {errorCount > 0
@@ -137,6 +152,7 @@ export default function ActivityForm({ initialActivity, onSave, onCancel }) {
               type="month"
               placeholder="YYYY-MM"
               value={values.isCurrent ? "" : values.endMonth}
+              min={values.startMonth || undefined}
               disabled={values.isCurrent}
               onChange={(e) => setField("endMonth", e.target.value)}
             />

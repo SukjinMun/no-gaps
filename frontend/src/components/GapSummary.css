@@ -33,21 +33,22 @@
   gap: 16px;
 }
 
-.gap-summary__stats div {
+/* The number comes first in the HTML, as on the screen */
+.gap-summary__stat {
+  margin: 0;
   display: flex;
-  flex-direction: column-reverse;
+  flex-direction: column;
   gap: 2px;
 }
 
-.gap-summary__stats dt {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.gap-summary__stats dd {
-  margin: 0;
+.gap-summary__stat strong {
   font-size: 28px;
   font-weight: 700;
+}
+
+.gap-summary__stat small {
+  color: var(--muted);
+  font-size: 14px;
 }
 
 .gap-summary__value--gap {
@@ -131,12 +132,18 @@
   color: var(--gap-text);
 }
 
+/* Filled like the gap button of the Addresses page */
 .gap-summary__fill {
   min-height: 44px;
   padding: 6px 12px;
-  border: 1px solid #c9a227;
+  border: 0;
   border-radius: 6px;
-  background: var(--surface);
-  color: var(--gap-text);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
   cursor: pointer;
+}
+
+.gap-summary__fill:hover {
+  background: var(--primary-dark);
 }

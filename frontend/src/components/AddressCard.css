@@ -33,13 +33,13 @@
 }
 
 .address-card-badge-current {
-  background: #e7f1ff;
-  color: #084298;
+  background: var(--primary-bg);
+  color: var(--primary-dark);
 }
 
 .address-card-badge-overlap {
   background: var(--danger-bg);
-  color: #58151c;
+  color: var(--danger-text);
 }
 
 /* Details */
@@ -70,7 +70,8 @@
 }
 
 /* Actions */
-.address-card-actions {
+.address-card-actions,
+.address-card-question {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -87,7 +88,12 @@
   --bs-btn-padding-y: 6px;
   --bs-btn-color: var(--muted);
   --bs-btn-bg: var(--surface);
-  --bs-btn-border-color: #adb5bd;
+  --bs-btn-border-color: var(--button-border);
+  --bs-btn-hover-color: var(--on-primary);
+  --bs-btn-hover-bg: var(--muted);
+  --bs-btn-hover-border-color: var(--muted);
+  --bs-btn-active-bg: var(--muted);
+  --bs-btn-active-border-color: var(--muted);
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -112,7 +118,7 @@
 }
 
 .address-card-button-danger-solid {
-  --bs-btn-color: #ffffff;
+  --bs-btn-color: var(--on-primary);
   --bs-btn-bg: var(--danger);
   --bs-btn-border-color: var(--danger);
   --bs-btn-hover-bg: var(--danger);

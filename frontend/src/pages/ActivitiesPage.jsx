@@ -20,6 +20,7 @@ export default function ActivitiesPage() {
   // null = form closed; {} = new activity; an activity = editing it.
   const [formActivity, setFormActivity] = useState(null);
   const [highlightedId, setHighlightedId] = useState(null);
+  const [listChanged, setListChanged] = useState(0);
   const formRef = useRef(null);
 
   const load = useCallback(async () => {
@@ -49,6 +50,14 @@ export default function ActivitiesPage() {
     if (formActivity) formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [formActivity]);
 
+  // The control that had the focus is gone, so the focus goes to the title of the list.
+  useEffect(() => {
+    if (!listChanged) return;
+    const title = document.getElementById("list-title") ?? document.getElementById("empty-title");
+    title?.setAttribute("tabindex", "-1");
+    title?.focus();
+  }, [listChanged]);
+
   async function handleSave(values) {
     if (values._id) {
       await updateActivity(values._id, values);
@@ -58,12 +67,14 @@ export default function ActivitiesPage() {
     setFormActivity(null);
     setMessage("");
     await load();
+    setListChanged((count) => count + 1);
   }
 
   async function handleDelete(id) {
     try {
       await deleteActivity(id);
       await load();
+      setListChanged((count) => count + 1);
     } catch (error) {
       setMessage(error.message);
     }
@@ -133,7 +144,11 @@ export default function ActivitiesPage() {
         </p>
       )}
 
-      {status === "loading" && <p className="activities-page__status">Loading your history…</p>}
+      {status === "loading" && (
+        <p role="status" className="activities-page__status">
+          Loading your history…
+        </p>
+      )}
 
       {status === "ready" && (
         <>
@@ -145,7 +160,10 @@ export default function ActivitiesPage() {
                 key={formActivity._id ?? JSON.stringify(formActivity)}
                 initialActivity={formActivity}
                 onSave={handleSave}
-                onCancel={() => setFormActivity(null)}
+                onCancel={() => {
+                  setFormActivity(null);
+                  setListChanged((count) => count + 1);
+                }}
               />
             </div>
           )}
