@@ -105,6 +105,24 @@
   color: var(--on-primary);
 }
 
+/* The same hover colors as the buttons of the address cards */
+.activity-item__button:hover:not(:disabled) {
+  border-color: var(--muted);
+  background: var(--muted);
+  color: var(--on-primary);
+}
+
+.activity-item__button--primary:hover:not(:disabled) {
+  border-color: var(--link);
+  background: var(--link);
+}
+
+.activity-item__button--danger:hover:not(:disabled),
+.activity-item__button--danger-solid:hover:not(:disabled) {
+  border-color: var(--danger);
+  background: var(--danger);
+}
+
 .activity-item__button:disabled {
   opacity: 0.65;
   cursor: wait;

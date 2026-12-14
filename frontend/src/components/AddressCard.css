@@ -33,7 +33,7 @@
 }
 
 .address-card-badge-current {
-  background: var(--primary-soft);
+  background: var(--primary-bg);
   color: var(--primary-dark);
 }
 
@@ -70,7 +70,8 @@
 }
 
 /* Actions */
-.address-card-actions {
+.address-card-actions,
+.address-card-question {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -87,7 +88,12 @@
   --bs-btn-padding-y: 6px;
   --bs-btn-color: var(--muted);
   --bs-btn-bg: var(--surface);
-  --bs-btn-border-color: var(--btn-secondary-border);
+  --bs-btn-border-color: var(--button-border);
+  --bs-btn-hover-color: var(--on-primary);
+  --bs-btn-hover-bg: var(--muted);
+  --bs-btn-hover-border-color: var(--muted);
+  --bs-btn-active-bg: var(--muted);
+  --bs-btn-active-border-color: var(--muted);
   display: inline-flex;
   align-items: center;
   min-height: 44px;

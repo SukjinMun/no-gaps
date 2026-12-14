@@ -13,40 +13,32 @@
   font-size: 20px;
 }
 
-/* The 2px gap shows the white card between segments. No overflow: hidden here,
-   so the focus outline of a segment isn't cut off; the ends are rounded instead. */
 .life-timeline__bar {
   display: flex;
   gap: 2px;
   min-height: 56px;
+  border-radius: 6px;
+  /* Many segments on a narrow screen scroll, so none is cut off. */
+  overflow-x: auto;
 }
 
 .life-timeline__segment {
-  min-width: 12px;
+  min-width: 24px;
   min-height: 56px;
   padding: 0;
   border: 0;
   cursor: pointer;
 }
 
-.life-timeline__segment:first-child {
-  border-top-left-radius: 6px;
-  border-bottom-left-radius: 6px;
-}
-
-.life-timeline__segment:last-child {
-  border-top-right-radius: 6px;
-  border-bottom-right-radius: 6px;
+/* The bar cuts off an outline outside a segment, so the focus mark is inside. */
+.life-timeline__segment:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 6px var(--surface);
 }
 
 .life-timeline__segment:hover {
   filter: brightness(0.9);
-}
-
-/* Draw the focused segment above its neighbors so the whole outline shows. */
-.life-timeline__segment:focus-visible {
-  position: relative;
-  z-index: 1;
 }
 
 /* Colors: one per activity type; several types at once become a gradient. */

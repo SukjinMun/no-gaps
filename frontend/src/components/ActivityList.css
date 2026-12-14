@@ -38,7 +38,7 @@
 
 .activity-list__empty h2 {
   margin: 0;
-  font-size: 22px;
+  font-size: 20px;
 }
 
 .activity-list__empty p {
@@ -56,4 +56,8 @@
   color: var(--on-primary);
   font-weight: 600;
   cursor: pointer;
+}
+
+.activity-list__add:hover {
+  background: var(--primary-dark);
 }
