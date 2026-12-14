@@ -51,12 +51,12 @@ The app organizes what you enter; it doesn't verify it.
 
 Project 3 is the version of No Gaps before the final project, and the final app is the version after
 the final project. Suk Jin Mun tested the address pages of Project 3 with three participants who
-each did three tasks, and the study found nine issues. The final app changes eight of the nine issues,
-while the ninth issue is that the app is in English only and gets no change. One of those eight
-issues was that in Project 3 the app opened the Jobs & Schools page after login, so the final app
-opens a Start page instead. [docs/USABILITY.md](docs/USABILITY.md) lists the nine issues, the eight
-changes and seven pictures of the app before and after. The same file lists fifteen smaller remarks
-of the participants and what the final app does for each.
+each did three tasks, and the study found nine issues. The final app changes eight of the nine
+issues, while the ninth issue is that the app is in English only and gets no change. One of those
+eight issues was that in Project 3 the app opened the Jobs & Schools page after login, so the final
+app opens a Start page instead. [docs/USABILITY.md](docs/USABILITY.md) lists the nine issues, the
+eight changes and seven pictures of the app before and after. The same file lists fifteen smaller
+remarks of the participants and what the final app does for each.
 
 ## Demo
 
@@ -145,9 +145,10 @@ and the grays come from Bootstrap 5, and the colors are variables at the top of
 ### Layout
 
 The Addresses page puts its title at the top left and the Gap check above the list of addresses. On
-every page, the logo, the titles and the cards share one left edge. In Project 3 the Jobs & Schools
-page was narrower than the other pages and its buttons did not change color under the mouse, and
-the final app corrects both.
+the Start page, the Addresses page, the address form and the Jobs & Schools page, the logo, the
+titles and the cards share one left edge. The Log in and Create account pages show one narrow
+column in the middle of the page. In Project 3 the Jobs & Schools page was narrower than the other
+pages and its buttons did not change color under the mouse, and the final app corrects both.
 
 ## Accessibility
 
