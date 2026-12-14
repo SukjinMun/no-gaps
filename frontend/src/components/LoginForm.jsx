@@ -9,6 +9,7 @@ export default function LoginForm({ notice, onLoggedIn }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const passwordBox = useRef(null);
 
   async function handleSubmit(event) {
@@ -31,8 +32,8 @@ export default function LoginForm({ notice, onLoggedIn }) {
       <div className="login__intro">
         <h1>Log in</h1>
         <p>
-          A rental or visa form asks for every home address of the last 5 years. No Gaps shows you
-          the months that are missing.
+          Long forms such as a rental or visa form ask for every home address, job and school of the
+          past years. No Gaps keeps them in one place and shows you the months that are missing.
         </p>
       </div>
 
@@ -66,7 +67,7 @@ export default function LoginForm({ notice, onLoggedIn }) {
           <input
             id="login-password"
             name="password"
-            type="password"
+            type={showPassword ? "text" : "password"}
             autoComplete="current-password"
             required
             ref={passwordBox}
@@ -74,6 +75,15 @@ export default function LoginForm({ notice, onLoggedIn }) {
             onChange={(e) => setPassword(e.target.value)}
           />
         </div>
+
+        <label className="login__show">
+          <input
+            type="checkbox"
+            checked={showPassword}
+            onChange={(e) => setShowPassword(e.target.checked)}
+          />
+          <span>Show password</span>
+        </label>
 
         <button type="submit" className="login__submit" disabled={sending}>
           {sending ? "Logging in…" : "Log in"}

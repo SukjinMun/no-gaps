@@ -106,7 +106,9 @@ export default function AddressFormPage() {
         body: JSON.stringify(newAddress),
       });
       if (res.ok) {
-        navigate("/addresses");
+        navigate("/addresses", {
+          state: { notice: `The address ${newAddress.street.trim()} was saved.` },
+        });
         return;
       }
       if (res.status === 400) {
@@ -149,6 +151,12 @@ export default function AddressFormPage() {
         <Alert variant="danger" className="address-form-page-alert">
           The address could not be loaded. Try again.
         </Alert>
+      )}
+      {status === "ready" && otherCurrent && !id && address.startMonth && (
+        <p>
+          The months of the gap are already filled in. Enter the street and the city, then select
+          Save address.
+        </p>
       )}
       {status === "ready" && otherCurrent && (
         <div className="address-form-page-card">

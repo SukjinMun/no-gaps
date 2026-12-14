@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Alert from "react-bootstrap/Alert";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import AddressGapCheck from "../components/AddressGapCheck.jsx";
 import AddressTimeline from "../components/AddressTimeline.jsx";
 import "./AddressesPage.css";
@@ -15,6 +15,16 @@ export default function AddressesPage() {
   const [status, setStatus] = useState("loading");
   const [deleteFailed, setDeleteFailed] = useState(false);
   const latestRequest = useRef(0);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [notice, setNotice] = useState(location.state?.notice ?? "");
+
+  // A reload must not show the message of the last save again
+  useEffect(() => {
+    if (location.state?.notice) {
+      navigate(location.pathname, { replace: true, state: null });
+    }
+  }, [location, navigate]);
 
   const reloadAddresses = useCallback(async () => {
     // A slow answer to an older filter text must not replace a newer one
@@ -58,6 +68,7 @@ export default function AddressesPage() {
   }, [reloadAddresses, query]);
 
   const deleteAddress = async (id) => {
+    setNotice("");
     let deleted = true;
     try {
       const res = await fetch(`/api/addresses/${encodeURIComponent(id)}`, {
@@ -83,7 +94,7 @@ export default function AddressesPage() {
           <h1 className="addresses-page-title">Addresses</h1>
           <p className="addresses-page-lead">
             A rental or visa form asks for every home address of the last 5 years. No Gaps shows you
-            the months that are missing.
+            the months that are missing. The list shows only the addresses saved in this account.
           </p>
         </div>
         {status === "ready" && (
@@ -113,6 +124,17 @@ export default function AddressesPage() {
         <Alert variant="danger" className="addresses-page-alert">
           The addresses could not be loaded. Try again.
         </Alert>
+      )}
+
+      {/* The status box is in the page before its text, so a screen reader reads the text. */}
+      {notice && (
+        <div role="status">
+          {status === "ready" && (
+            <Alert variant="success" role={null} className="addresses-page-alert">
+              {notice}
+            </Alert>
+          )}
+        </div>
       )}
 
       {status === "ready" && (

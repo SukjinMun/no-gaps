@@ -18,10 +18,7 @@ const longMonth = (month) => {
   return `${MONTH_NAMES[Number(monthNumber) - 1]} ${year}`;
 };
 
-const formatMonth = (month) => longMonth(month).replace(/^(\w{3})\w*/, "$1");
-
-export const formatRange = (from, to) =>
-  `${formatMonth(from)} – ${to ? formatMonth(to) : "Present"}`;
+export const formatRange = (from, to) => `${longMonth(from)} – ${to ? longMonth(to) : "Present"}`;
 
 export const monthsLabel = (count) => `${count} ${count === 1 ? "month" : "months"}`;
 

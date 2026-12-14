@@ -5,6 +5,10 @@ export default function StartPage() {
   return (
     <main className="start-page">
       <h1>Start</h1>
+      <p className="start-page__lead">
+        No Gaps keeps your past home addresses and your past jobs and schools for the long forms
+        that ask for them. Each part shows you the months that are missing.
+      </p>
       <div className="start-page__cards">
         <section className="start-page__card" aria-labelledby="start-addresses">
           <h2 id="start-addresses">Addresses</h2>

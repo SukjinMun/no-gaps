@@ -66,7 +66,7 @@ export default function App() {
   async function handleLogOut() {
     await logOut();
     setUser(null);
-    navigate("/login");
+    navigate("/login", { state: { notice: "You are logged out." } });
   }
 
   if (checking) {

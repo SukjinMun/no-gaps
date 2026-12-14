@@ -48,6 +48,7 @@
 
 .navbar__links a {
   color: var(--bar-muted);
+  font-weight: 600;
   text-decoration: none;
 }
 

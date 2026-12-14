@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 import Form from "react-bootstrap/Form";
 import { Link } from "react-router-dom";
 import AddressCard from "./AddressCard.jsx";
-import { formatRange, monthsLabel } from "../utils/addressMonths.js";
+import { haveVerb, monthsSubject } from "../utils/addressMonths.js";
 import "./AddressTimeline.css";
 
 export default function AddressTimeline({ addresses, check, total, query, setQuery, onDelete }) {
@@ -89,9 +89,9 @@ export default function AddressTimeline({ addresses, check, total, query, setQue
             ) : (
               <li key={row.gap.from} className="address-timeline-gap">
                 <span>
-                  <strong>{formatRange(row.gap.from, row.gap.to)}</strong> ·{" "}
-                  {monthsLabel(row.gap.months)} unrecorded
-                  {row.gap.from === check.from && " (start of range)"}
+                  <strong>{monthsSubject(row.gap.from, row.gap.to, row.gap.months)}</strong>{" "}
+                  {haveVerb(row.gap.months)} no address
+                  {row.gap.from === check.from && " (start of range)"}.
                 </span>
                 <Link
                   className="btn btn-primary address-timeline-gap-fill"

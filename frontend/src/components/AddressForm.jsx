@@ -57,6 +57,10 @@ export default function AddressForm({ initialAddress, errors, otherCurrent, subm
         </Alert>
       )}
 
+      <p className="address-form-hint">
+        Fill the boxes from top to bottom. A box that says required needs an answer.
+      </p>
+
       <div className="address-form-row">
         <AddressField
           label="Street address"
@@ -64,6 +68,7 @@ export default function AddressForm({ initialAddress, errors, otherCurrent, subm
           value={address.street}
           onChange={onChange}
           error={errors.street}
+          hint="The house number and the street name, for example 25 Main Street."
           required
           autoFocus
         />
@@ -128,7 +133,7 @@ export default function AddressForm({ initialAddress, errors, otherCurrent, subm
           <span>I live here now (no end month)</span>
         </label>
         <p className="address-form-hint">
-          Dates use month and year. The start and end months both count as covered.
+          The start month and the end month both count as covered.
         </p>
       </div>
 
@@ -140,17 +145,20 @@ export default function AddressForm({ initialAddress, errors, otherCurrent, subm
           value={address.startMonth}
           onChange={onChange}
           error={errors.startMonth}
+          hint="The month you moved in."
           required
         />
         <AddressField
           label="End month"
           name="endMonth"
           type="month"
-          value={address.endMonth}
+          value={address.current ? "" : address.endMonth}
           onChange={onChange}
           error={errors.endMonth}
           hint={
-            address.current ? "The end month is not used because this is your current address." : ""
+            address.current
+              ? "The end month is not used because this is your current address. Uncheck “I live here now” to enter an end month."
+              : "The month you moved out."
           }
           required={!address.current}
           min={address.startMonth}
@@ -221,6 +229,9 @@ export default function AddressForm({ initialAddress, errors, otherCurrent, subm
         </div>
       ) : (
         <div className="address-form-actions">
+          <p className="address-form-hint address-form-unsaved">
+            Nothing is saved until you select {submitLabel}.
+          </p>
           <Button type="submit" className="address-form-save" disabled={saving}>
             {submitLabel}
           </Button>

@@ -61,6 +61,12 @@ export default function AddressCard({ address, overlapping, onDelete }) {
           {address.unit ? `${address.street}, ${address.unit}` : address.street}
         </h3>
         <p className="address-card-place">{place}</p>
+        {overlapping && (
+          <p className="address-card-line">
+            The dates of this address overlap the dates of another address. Select Edit to correct
+            the dates.
+          </p>
+        )}
         {landlord.length > 0 && (
           <p className="address-card-line">Landlord: {landlord.join(" · ")}</p>
         )}
