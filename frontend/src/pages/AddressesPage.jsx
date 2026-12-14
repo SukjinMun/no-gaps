@@ -4,7 +4,70 @@ import Button from "react-bootstrap/Button";
 import { Link } from "react-router-dom";
 import AddressGapCheck from "../components/AddressGapCheck.jsx";
 import AddressTimeline from "../components/AddressTimeline.jsx";
+import HelpSteps from "../components/HelpSteps.jsx";
 import "./AddressesPage.css";
+
+const HELP_STEPS = [
+  {
+    icon: "add",
+    label: "Add",
+    title: "Add your addresses",
+    content: (
+      <p>
+        Press “+ Add address” for each address you lived at, with its start and end month. Check “I
+        live here now” for your current address.
+      </p>
+    ),
+  },
+  {
+    icon: "review",
+    label: "Review",
+    title: "Review the gaps",
+    content: (
+      <>
+        <p>
+          The gap check lists every period of the last 5 years with no address, and every period
+          with two addresses.
+        </p>
+        <ul className="help-steps__colors">
+          <li>
+            <span className="help-steps__swatch help-steps__swatch--gap-row" />
+            Yellow row: a period with no address.
+          </li>
+          <li>
+            <span className="help-steps__swatch help-steps__swatch--overlap-row" />
+            Red row: a period with two addresses.
+          </li>
+        </ul>
+        <p>A move inside one month is not an overlap.</p>
+      </>
+    ),
+  },
+  {
+    icon: "fill",
+    label: "Fill",
+    title: "Fill a gap",
+    content: (
+      <p>
+        Press “Add address for these months” next to a gap. The form opens with those months filled
+        in.
+      </p>
+    ),
+  },
+  {
+    icon: "edit",
+    label: "Edit",
+    title: "Edit or delete",
+    content: (
+      <>
+        <p>Use Edit or Delete on an address to change it or remove it.</p>
+        <p className="help-steps__closing">
+          And that’s it! You’ll never lose track of a home again.
+        </p>
+      </>
+    ),
+  },
+];
 
 export default function AddressesPage() {
   const [addresses, setAddresses] = useState([]);
@@ -82,6 +145,10 @@ export default function AddressesPage() {
         )}
       </div>
 
+      {/* Open for a user with no addresses yet, closed once they have some.
+          total counts all of the user's addresses, not only the filtered ones. */}
+      <HelpSteps id="addresses-help" steps={HELP_STEPS} open={status === "ready" && total === 0} />
+
       {status === "loading" && (
         <p role="status" className="addresses-page-status">
           Loading addresses...
@@ -106,18 +173,6 @@ export default function AddressesPage() {
 
       {status === "ready" && (
         <>
-          <details className="addresses-page-help">
-            <summary>How to use this page</summary>
-            <ol>
-              <li>Add each address you lived at, with its start and end month.</li>
-              <li>Check “I live here now” for your current address.</li>
-              <li>
-                Read the gap check. A yellow row is a period with no address. A red row is a period
-                with two addresses.
-              </li>
-              <li>Use Edit or Delete to fix an address.</li>
-            </ol>
-          </details>
           {deleteFailed && (
             <Alert variant="danger" className="addresses-page-alert">
               The address could not be deleted. Try again.

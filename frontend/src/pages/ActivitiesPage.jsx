@@ -11,7 +11,67 @@ import {
   getGaps,
   updateActivity,
 } from "../api/activitiesApi.js";
+import HelpSteps from "../components/HelpSteps.jsx";
 import "./ActivitiesPage.css";
+
+const HELP_STEPS = [
+  {
+    icon: "add",
+    label: "Add",
+    title: "Add your jobs and schools",
+    content: (
+      <p>
+        Press “+ Add activity” for each job and school. Give its start and end date; both months
+        count as covered. If you are still there, check “I still work or study here”.
+      </p>
+    ),
+  },
+  {
+    icon: "review",
+    label: "Review",
+    title: "Review the gaps",
+    content: (
+      <>
+        <p>
+          The gap check lists every period of the last 10 years with no job, school or other
+          activity.
+        </p>
+        <ul className="help-steps__colors">
+          <li>
+            <span className="help-steps__swatch help-steps__swatch--gap-bar" />
+            Yellow in the timeline bar: months with nothing recorded.
+          </li>
+        </ul>
+        <p>Working and studying at the same time is fine and is never flagged.</p>
+      </>
+    ),
+  },
+  {
+    icon: "fill",
+    label: "Fill",
+    title: "Fill a gap",
+    content: (
+      <p>
+        Click a yellow part of the timeline bar, or press “Add activity for these months”. The form
+        opens with those months filled in. Use “Other activity” for months without work or school
+        (for example, caregiving) so they count as explained.
+      </p>
+    ),
+  },
+  {
+    icon: "edit",
+    label: "Edit",
+    title: "Edit or delete",
+    content: (
+      <>
+        <p>Use Edit or Delete on an entry in the list to change it or remove it.</p>
+        <p className="help-steps__closing">
+          And that’s it! You’ll never have a gap in your life story again.
+        </p>
+      </>
+    ),
+  },
+];
 
 export default function ActivitiesPage() {
   const [activities, setActivities] = useState([]);
@@ -126,6 +186,13 @@ export default function ActivitiesPage() {
         )}
       </div>
 
+      {/* Open for a user with no entries yet, closed once they have some. */}
+      <HelpSteps
+        id="activities-help"
+        steps={HELP_STEPS}
+        open={status === "ready" && activities.length === 0}
+      />
+
       {status === "ready" && summary && (
         <LifeTimeline
           range={summary.range}
@@ -135,21 +202,6 @@ export default function ActivitiesPage() {
           onActivityClick={handleShowActivity}
         />
       )}
-
-      <details className="activities-page__help">
-        <summary>How to use this page</summary>
-        <ul>
-          <li>
-            Add each job or school with its start and end month. Both months count as covered.
-          </li>
-          <li>Mark something you do now as current; it runs to this month.</li>
-          <li>
-            Use “Other activity” for months without work or school (for example, caregiving) so they
-            count as explained.
-          </li>
-          <li>Working and studying at the same time is fine and never flagged.</li>
-        </ul>
-      </details>
 
       {message && (
         <p role="alert" className="activities-page__message">

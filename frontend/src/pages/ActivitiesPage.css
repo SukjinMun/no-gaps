@@ -52,24 +52,6 @@
   cursor: pointer;
 }
 
-.activities-page__help {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 12px 16px;
-}
-
-.activities-page__help summary {
-  cursor: pointer;
-  font-weight: 600;
-}
-
-.activities-page__help ul {
-  margin: 12px 0 4px;
-  padding-left: 20px;
-  color: var(--muted);
-}
-
 .activities-page__message {
   margin: 0;
   background: var(--danger-bg);
