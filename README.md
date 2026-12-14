@@ -26,6 +26,11 @@ keyboard and Lighthouse checks. Those corrections are the width of the page, the
 buttons, its gap button, the focus mark and the width of the buttons of its timeline bar, the order
 of the Gap check figures in the HTML and the place of the keyboard focus after an action.
 
+For the final project, Alejandra changed the date boxes of the activity form to a Month list and a
+Year box. She made **Create account** log the new user in and open the Jobs & Schools page with a
+welcome message. She also made the four help steps under **How to use this page**, which both the
+Jobs & Schools page and the Addresses page now use.
+
 ## Class
 
 [CS5610 Web Development](https://johnguerra.co/classes/webDevelopment_online_fall_2026/)
@@ -54,9 +59,11 @@ the final project. Suk Jin Mun tested the address pages of Project 3 with three 
 each did three tasks, and the study found nine issues. The final app changes eight of the nine
 issues, while the ninth issue is that the app is in English only and gets no change. One of those
 eight issues was that in Project 3 the app opened the Jobs & Schools page after login, so the final
-app opens a Start page instead. [docs/USABILITY.md](docs/USABILITY.md) lists the nine issues, the
-eight changes and seven pictures of the app before and after. The same file lists fifteen smaller
-remarks of the participants and what the final app does for each.
+app opens a Start page after **Log in** instead. After **Create account** the final app logs the new
+user in and opens the Jobs & Schools page with a welcome message.
+[docs/USABILITY.md](docs/USABILITY.md) lists the nine issues, the eight changes and seven pictures
+of the app before and after. The same file lists fifteen smaller remarks of the participants and
+what the final app does for each.
 
 ## Demo
 
@@ -88,10 +95,10 @@ Demo accounts (password `nogaps-demo`):
 
 1. On the **Log in** page, select **Create an account**. Enter a username and a password of at least
    8 characters. Type the password again in **Confirm password** and press **Create account**.
-2. The app returns to the **Log in** page and shows "Account created. Log in to start." Enter the
-   same username and password and press **Log in**.
-3. The **Start** page opens with one card for Addresses and one card for Jobs & Schools. Press
-   **Open Addresses**.
+2. The app logs you in and opens the **Jobs & Schools** page with the message "Account created.
+   Welcome" and your username. Select **Addresses** in the top bar.
+3. When you log in the next time, the **Start** page opens with one card for Addresses and one card
+   for Jobs & Schools. Press **Open Addresses**.
 4. Press **+ Add address** and fill each box marked required. For the address where you live now,
    check **I live here now**, so the form needs no end month. Press **Save address** to return to
    the Addresses page.
@@ -132,7 +139,9 @@ error. So the colors of a page show at once what still needs work.
 
 The dark slate `#1e293b` of the top bar and the footer is a dark shade of the main blue. Green, red
 and the grays come from Bootstrap 5, and the colors are variables at the top of
-`frontend/src/index.css`. A few files of the Jobs & Schools page write the same values directly.
+`frontend/src/index.css`. A few files of the Jobs & Schools page write the same values directly. The
+help steps of the Addresses page and of the Jobs & Schools page write the red border `#f1aeb5`
+directly and use their own light blue `#e7f0fd` behind the open step.
 
 | Color                    | Value                           | Meaning                                                                                 |
 | ------------------------ | ------------------------------- | --------------------------------------------------------------------------------------- |
@@ -174,7 +183,9 @@ each page, the `header` with the `nav` comes first, then the `main` and then the
 
 A script did every task of the final app with the keyboard and no mouse. One step of the script is
 one key press, one typed word or one check of where the keyboard focus is after an action. A task
-fails when the script cannot do the task with the keyboard, and no task failed in the 517 steps.
+fails when the script cannot do the task with the keyboard, and no task failed in the 517 steps. The
+last changes of the Jobs & Schools page log a new account in at once and ask for each date with a
+Month list and a Year box. With those changes the script has 530 steps, and no task failed.
 
 In Project 3 the same script recorded two faults on the Jobs & Schools page, and the final app
 corrects both. The timeline bar on Jobs & Schools has one button for each run of months with the
@@ -268,7 +279,7 @@ user's entries.
 
 | Method | Route                           | Does                                                                                                                                                                                                       |
 | ------ | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| POST   | `/api/register`                 | Create an account                                                                                                                                                                                          |
+| POST   | `/api/register`                 | Create an account and log the new user in                                                                                                                                                                  |
 | POST   | `/api/login`                    | Log in                                                                                                                                                                                                     |
 | POST   | `/api/logout`                   | Log out                                                                                                                                                                                                    |
 | GET    | `/api/me`                       | Who is logged in                                                                                                                                                                                           |
@@ -331,7 +342,7 @@ Where each rubric item is in this repository.
 
 The final project is due on 2026.12.16 at 2:59 am ET.
 
-- Suk Jin Mun's last code commit of the final project is 5dab135 of 2026.12.14.
+- Suk Jin Mun's last code commit of the final project is 3e8d5e7 of 2026.12.14.
 
 The code freeze of Project 3 was on 2026.11.17 at 2:59 am ET.
 

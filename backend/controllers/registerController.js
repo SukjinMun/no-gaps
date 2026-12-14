@@ -3,7 +3,7 @@ const MIN_PASSWORD_LENGTH = 8;
 
 // Handler for POST /api/register. `users` is the database layer
 // (usersDB.js) and `hashPassword` is bcrypt.hash; both are passed in so
-// the tests can use fakes.
+// the tests can use fakes. On success the new user is also logged in.
 export function makeRegisterController(users, hashPassword) {
   return {
     async register(req, res) {
@@ -26,6 +26,13 @@ export function makeRegisterController(users, hashPassword) {
       if (!user) {
         return res.status(409).json({ errors: { username: "That username is taken." } });
       }
+
+      // Open the session right away, the same way POST /api/login does.
+      // Passport 0.6+ regenerates the session here, which prevents session
+      // fixation. The session is stored in MongoDB by connect-mongo.
+      await new Promise((resolve, reject) => {
+        req.login(user, (error) => (error ? reject(error) : resolve()));
+      });
 
       // Never send the hash back.
       res.status(201).json({ username: user.username });
