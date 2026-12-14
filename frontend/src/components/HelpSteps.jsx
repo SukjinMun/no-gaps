@@ -26,33 +26,6 @@ const ICONS = {
   ),
 };
 
-function StepIcon({ name, maskId }) {
-  return (
-    <svg className="help-steps__icon" viewBox="-6 -6 36 36" aria-hidden="true" focusable="false">
-      <defs>
-        <mask id={maskId} maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36">
-          <rect x="-6" y="-6" width="36" height="36" fill="white" />
-          <g
-            fill="none"
-            stroke="black"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            {ICONS[name]}
-          </g>
-        </mask>
-      </defs>
-      <circle cx="12" cy="12" r="18" fill="currentColor" mask={`url(#${maskId})`} />
-    </svg>
-  );
-}
-
-StepIcon.propTypes = {
-  name: PropTypes.oneOf(Object.keys(ICONS)).isRequired,
-  maskId: PropTypes.string.isRequired,
-};
-
 // "How to use this page": a row of steps where only one is open at a time.
 // On narrow screens the steps stack and the open one grows downward.
 export default function HelpSteps({ id, steps, open = false }) {
@@ -74,6 +47,7 @@ export default function HelpSteps({ id, steps, open = false }) {
           const next = steps[index + 1];
           const toggleId = `${id}-toggle-${index}`;
           const panelId = `${id}-panel-${index}`;
+          const maskId = `${id}-icon-${index}`;
           return (
             <li
               key={step.label}
@@ -90,7 +64,35 @@ export default function HelpSteps({ id, steps, open = false }) {
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(index)}
               >
-                <StepIcon name={step.icon} maskId={`${id}-icon-${index}`} />
+                <svg
+                  className="help-steps__icon"
+                  viewBox="-6 -6 36 36"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <defs>
+                    <mask
+                      id={maskId}
+                      maskUnits="userSpaceOnUse"
+                      x="-6"
+                      y="-6"
+                      width="36"
+                      height="36"
+                    >
+                      <rect x="-6" y="-6" width="36" height="36" fill="white" />
+                      <g
+                        fill="none"
+                        stroke="black"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        {ICONS[step.icon]}
+                      </g>
+                    </mask>
+                  </defs>
+                  <circle cx="12" cy="12" r="18" fill="currentColor" mask={`url(#${maskId})`} />
+                </svg>
                 <span className="help-steps__label">
                   <span className="help-steps__sr-only">Step </span>
                   {index + 1} {step.label}
