@@ -20,6 +20,21 @@
   font-size: 32px;
 }
 
+/* The h1 gets the focus from code (tabIndex -1), not from the keyboard,
+   so it doesn't need the focus ring. */
+.activities-page__title:focus {
+  outline: none;
+}
+
+.activities-page__welcome {
+  margin-top: 12px;
+  background: #d1e7dd;
+  color: #0a3622;
+  border: 1px solid #a3cfbb;
+  border-radius: 6px;
+  padding: 10px 14px;
+}
+
 .activities-page__header p {
   margin: 0;
   color: var(--muted);

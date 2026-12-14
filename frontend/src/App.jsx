@@ -66,9 +66,12 @@ export default function App() {
           path="/register"
           element={
             <RegisterForm
-              onRegistered={() =>
-                navigate("/login", { state: { notice: "Account created. Log in to start." } })
-              }
+              onRegistered={(newUser) => {
+                setUser(newUser);
+                navigate("/activities", {
+                  state: { welcome: `Account created. Welcome, ${newUser.username}` },
+                });
+              }}
             />
           }
         />

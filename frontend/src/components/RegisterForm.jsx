@@ -20,8 +20,9 @@ export default function RegisterForm({ onRegistered }) {
     setSaving(true);
     setErrors({});
     try {
+      // The server already opened the session, so the user is logged in.
       const user = await registerUser(username.trim(), password);
-      onRegistered(user.username);
+      onRegistered(user);
     } catch (error) {
       setErrors(error.errors ?? { form: error.message });
       setSaving(false);

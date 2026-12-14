@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import ActivityForm from "../components/ActivityForm.jsx";
 import ActivityList from "../components/ActivityList.jsx";
 import GapSummary from "../components/GapSummary.jsx";
@@ -21,6 +22,24 @@ export default function ActivitiesPage() {
   const [formActivity, setFormActivity] = useState(null);
   const [highlightedId, setHighlightedId] = useState(null);
   const formRef = useRef(null);
+  const headingRef = useRef(null);
+  const location = useLocation();
+  const navigate = useNavigate();
+  // Set by the register form: "Account created. Welcome, <username>".
+  const [welcome] = useState(() => location.state?.welcome ?? "");
+  const [announcement, setAnnouncement] = useState("");
+
+  // After registering: move the focus to the h1 and announce the welcome.
+  // The live region is already on the page, so filling it now is announced.
+  // The router state is cleared so a reload doesn't show the message again.
+  useEffect(() => {
+    if (!welcome) return;
+    headingRef.current?.focus();
+    setAnnouncement(welcome);
+    navigate(location.pathname, { replace: true, state: null });
+    // Runs once, on arrival.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const load = useCallback(async () => {
     try {
@@ -85,11 +104,16 @@ export default function ActivitiesPage() {
     <main className="activities-page">
       <div className="activities-page__header">
         <div>
-          <h1>Jobs &amp; Schools</h1>
+          <h1 ref={headingRef} tabIndex={-1} className="activities-page__title">
+            Jobs &amp; Schools
+          </h1>
           <p>
             Every job, school and explained period, with any missing months in the last 10 years
             flagged.
           </p>
+          <div role="status" aria-live="polite" aria-atomic="true">
+            {announcement && <div className="activities-page__welcome">{announcement}</div>}
+          </div>
         </div>
         {status === "ready" && (
           <button
