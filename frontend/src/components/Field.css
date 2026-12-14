@@ -22,7 +22,7 @@
 }
 
 .field input:disabled {
-  background: #e9ecef;
+  background: var(--disabled-bg);
 }
 
 .field--invalid input,

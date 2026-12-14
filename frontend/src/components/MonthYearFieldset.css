@@ -43,7 +43,7 @@
 
 .month-year select:disabled,
 .month-year input[type="text"]:disabled {
-  background: #e9ecef;
+  background: var(--disabled-bg);
 }
 
 .month-year--invalid select,

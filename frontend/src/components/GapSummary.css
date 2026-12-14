@@ -55,7 +55,7 @@
 }
 
 .gap-summary__value--ok {
-  color: var(--covered);
+  color: var(--covered-text);
 }
 
 .gap-summary__value--explained {
@@ -102,7 +102,7 @@
 }
 
 .gap-summary__bar-recorded {
-  color: var(--covered);
+  color: var(--covered-text);
 }
 
 .gap-summary__bar-missing {
@@ -134,7 +134,7 @@
 .gap-summary__fill {
   min-height: 44px;
   padding: 6px 12px;
-  border: 1px solid #c9a227;
+  border: 1px solid var(--gap-action-border);
   border-radius: 6px;
   background: var(--surface);
   color: var(--gap-text);

@@ -3,22 +3,44 @@
   --text: #212529;
   --muted: #495057;
   --border: #dee2e6;
-  --input-border: #ced4da;
+  /* Borders that mark a control (input, select, textarea, secondary button) need 3:1 contrast. */
+  --input-border: #6c757d;
+  --btn-secondary-border: #6c757d;
   --page: #f8f9fa;
   --surface: #ffffff;
+  --disabled-bg: #e9ecef;
+  /* One brand blue for every action: buttons, links, Edit and the focus outline.
+     --primary-dark is only its hover shade and the text on light blue. */
   --primary: #0b5ed7;
   --primary-dark: #084298;
-  --link: #0a58ca;
+  --primary-soft: #e7f1ff;
+  --on-primary: #ffffff;
+  --link: var(--primary);
+  --focus: var(--primary);
+  /* Errors, overlaps and Delete */
   --danger: #b02a37;
   --danger-bg: #f8d7da;
+  --danger-border: #f1aeb5;
+  --danger-text: #58151c;
+  /* Success messages and the School badge */
+  --success-bg: #d1e7dd;
+  --success-border: #a3cfbb;
+  --success-text: #0a3622;
   --gap-text: #664d03;
   --gap-bg: #fff3cd;
   --gap-border: #e0c46b;
+  /* Outline of the yellow gap segments in the timeline bar. */
+  --gap-outline: #664d03;
+  /* Border of the "Add … for these months" buttons. */
+  --gap-action-border: #997404;
+  /* --covered is for fills; --covered-text is for green text. */
   --covered: #198754;
+  --covered-text: #146c43;
   --explained: #055160;
   --work: #0b5ed7;
   --school: #198754;
   --other: #0aa2c0;
+  --other-bg: #cff4fc;
   --gap-fill: #ffd966;
   --radius: 8px;
   --bar-bg: #1e293b;
@@ -115,7 +137,25 @@ textarea {
   font: inherit;
 }
 
-:focus-visible {
-  outline: 3px solid #86b7fe;
+/* Focus: one visible outline for every control. */
+:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
+}
+
+/* Bootstrap replaces the outline with a light box-shadow on its own controls
+   (outline: 0). These rules put the same outline back. */
+.btn:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible,
+.form-check-input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: none;
 }

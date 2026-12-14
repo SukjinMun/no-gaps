@@ -13,12 +13,12 @@
   font-size: 20px;
 }
 
+/* The 2px gap shows the white card between segments. No overflow: hidden here,
+   so the focus outline of a segment isn't cut off; the ends are rounded instead. */
 .life-timeline__bar {
   display: flex;
   gap: 2px;
   min-height: 56px;
-  border-radius: 6px;
-  overflow: hidden;
 }
 
 .life-timeline__segment {
@@ -29,8 +29,24 @@
   cursor: pointer;
 }
 
+.life-timeline__segment:first-child {
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+}
+
+.life-timeline__segment:last-child {
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
 .life-timeline__segment:hover {
   filter: brightness(0.9);
+}
+
+/* Draw the focused segment above its neighbors so the whole outline shows. */
+.life-timeline__segment:focus-visible {
+  position: relative;
+  z-index: 1;
 }
 
 /* Colors: one per activity type; several types at once become a gradient. */
@@ -46,8 +62,11 @@
   background: var(--other);
 }
 
+/* The light yellow alone is too faint against white (under 3:1), so gaps get a dark outline.
+   The legend swatch uses the same class and gets the same outline. */
 .life-timeline__color--gap {
   background: var(--gap-fill);
+  border: 1px solid var(--gap-outline);
 }
 
 .life-timeline__color--work-school {

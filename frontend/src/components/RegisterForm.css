@@ -30,8 +30,8 @@
 .register__alert {
   margin: 0;
   background: var(--danger-bg);
-  color: #58151c;
-  border: 1px solid #f1aeb5;
+  color: var(--danger-text);
+  border: 1px solid var(--danger-border);
   border-radius: 6px;
   padding: 10px 14px;
 }
@@ -74,7 +74,7 @@
   border: 0;
   border-radius: 6px;
   background: var(--primary);
-  color: #ffffff;
+  color: var(--on-primary);
   font-weight: 600;
   cursor: pointer;
 }

@@ -11,7 +11,7 @@
 
 .activity-item--highlighted {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px #86b7fe;
+  box-shadow: 0 0 0 3px var(--focus);
 }
 
 .activity-item__when {
@@ -31,17 +31,17 @@
 }
 
 .activity-item__badge--work {
-  background: #e7f1ff;
-  color: #084298;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
 }
 
 .activity-item__badge--school {
-  background: #d1e7dd;
-  color: #0a3622;
+  background: var(--success-bg);
+  color: var(--success-text);
 }
 
 .activity-item__badge--other {
-  background: #cff4fc;
+  background: var(--other-bg);
   color: var(--explained);
 }
 
@@ -83,7 +83,7 @@
   min-height: 44px;
   padding: 6px 14px;
   border-radius: 6px;
-  border: 1px solid #adb5bd;
+  border: 1px solid var(--btn-secondary-border);
   background: var(--surface);
   color: var(--muted);
   cursor: pointer;
@@ -102,7 +102,7 @@
 .activity-item__button--danger-solid {
   border-color: var(--danger);
   background: var(--danger);
-  color: #ffffff;
+  color: var(--on-primary);
 }
 
 .activity-item__button:disabled {

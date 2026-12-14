@@ -30,17 +30,17 @@
 .login__alert {
   margin: 0;
   background: var(--danger-bg);
-  color: #58151c;
-  border: 1px solid #f1aeb5;
+  color: var(--danger-text);
+  border: 1px solid var(--danger-border);
   border-radius: 6px;
   padding: 10px 14px;
 }
 
 .login__notice {
   margin: 0;
-  background: #d1e7dd;
-  color: #0a3622;
-  border: 1px solid #a3cfbb;
+  background: var(--success-bg);
+  color: var(--success-text);
+  border: 1px solid var(--success-border);
   border-radius: 6px;
   padding: 10px 14px;
 }
@@ -68,7 +68,7 @@
   border: 0;
   border-radius: 6px;
   background: var(--primary);
-  color: #ffffff;
+  color: var(--on-primary);
   font-weight: 600;
   cursor: pointer;
 }

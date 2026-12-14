@@ -99,8 +99,8 @@
 
 .address-gap-check-overlap {
   background: var(--danger-bg);
-  border: 1px solid #f1aeb5;
-  color: #58151c;
+  border: 1px solid var(--danger-border);
+  color: var(--danger-text);
 }
 
 .address-gap-check-streets {
@@ -115,13 +115,13 @@
   --bs-btn-padding-y: 6px;
   --bs-btn-color: var(--gap-text);
   --bs-btn-bg: var(--surface);
-  --bs-btn-border-color: #c9a227;
+  --bs-btn-border-color: var(--gap-action-border);
   --bs-btn-hover-color: var(--gap-text);
   --bs-btn-hover-bg: var(--gap-bg);
-  --bs-btn-hover-border-color: #c9a227;
+  --bs-btn-hover-border-color: var(--gap-action-border);
   --bs-btn-active-color: var(--gap-text);
   --bs-btn-active-bg: var(--gap-bg);
-  --bs-btn-active-border-color: #c9a227;
+  --bs-btn-active-border-color: var(--gap-action-border);
   display: inline-flex;
   align-items: center;
   min-height: 44px;
