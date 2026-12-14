@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import { activityShape } from "../utils/activityShape.js";
 import { formatPeriod } from "../utils/months.js";
@@ -22,6 +22,20 @@ function contactLine(activity) {
 export default function ActivityItem({ activity, highlighted = false, onEdit, onDelete }) {
   const [confirming, setConfirming] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const cancelButton = useRef(null);
+  const deleteButton = useRef(null);
+  const cancelled = useRef(false);
+
+  // The question opens with the focus on Cancel, and Cancel gives it back to Delete.
+  useEffect(() => {
+    if (confirming) {
+      cancelButton.current.focus();
+    } else if (cancelled.current) {
+      cancelled.current = false;
+      deleteButton.current.focus();
+    }
+  }, [confirming]);
+
   const contact = contactLine(activity);
   const badge = BADGES[activity.type] + (activity.isCurrent ? " · Current" : "");
 
@@ -30,6 +44,8 @@ export default function ActivityItem({ activity, highlighted = false, onEdit, on
     try {
       await onDelete(activity._id);
     } finally {
+      // A failed delete keeps the item, so the focus goes back to Delete.
+      cancelled.current = true;
       setDeleting(false);
       setConfirming(false);
     }
@@ -57,7 +73,11 @@ export default function ActivityItem({ activity, highlighted = false, onEdit, on
       </div>
 
       {confirming ? (
-        <div className="activity-item__actions" role="group" aria-label="Confirm delete">
+        <div
+          className="activity-item__actions"
+          role="group"
+          aria-label={`Delete ${activity.title}?`}
+        >
           <span className="activity-item__confirm-text">Delete this activity?</span>
           <button
             type="button"
@@ -69,8 +89,12 @@ export default function ActivityItem({ activity, highlighted = false, onEdit, on
           </button>
           <button
             type="button"
+            ref={cancelButton}
             className="activity-item__button"
-            onClick={() => setConfirming(false)}
+            onClick={() => {
+              cancelled.current = true;
+              setConfirming(false);
+            }}
           >
             Cancel
           </button>
@@ -87,6 +111,7 @@ export default function ActivityItem({ activity, highlighted = false, onEdit, on
           </button>
           <button
             type="button"
+            ref={deleteButton}
             className="activity-item__button activity-item__button--danger"
             onClick={() => setConfirming(true)}
             aria-label={`Delete ${activity.title}`}

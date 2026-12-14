@@ -6,7 +6,7 @@
 
 .activity-form h2 {
   margin: 0;
-  font-size: 24px;
+  font-size: 20px;
 }
 
 .activity-form__card {
@@ -120,6 +120,10 @@
   font-weight: 600;
 }
 
+.activity-form__save:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
 .activity-form__save:disabled {
   opacity: 0.65;
   cursor: wait;
@@ -129,4 +133,10 @@
   border: 1px solid #adb5bd;
   background: var(--surface);
   color: var(--muted);
+}
+
+.activity-form__cancel:hover {
+  border-color: var(--muted);
+  background: var(--muted);
+  color: var(--on-primary);
 }

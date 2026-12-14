@@ -19,24 +19,28 @@ export default function GapSummary({ summary, onAddForGap }) {
         </span>
       </div>
 
-      <dl className="gap-summary__stats">
-        <div>
-          <dt>months covered</dt>
-          <dd>
+      <div className="gap-summary__stats">
+        <p className="gap-summary__stat">
+          <strong>
             {coveredMonths} / {totalMonths}
-          </dd>
-        </div>
-        <div>
-          <dt>{plural(unrecordedMonths, "month")} unrecorded</dt>
-          <dd className={gaps.length > 0 ? "gap-summary__value--gap" : "gap-summary__value--ok"}>
+          </strong>
+          <small>months covered</small>
+        </p>
+        <p className="gap-summary__stat">
+          <strong
+            className={gaps.length > 0 ? "gap-summary__value--gap" : "gap-summary__value--ok"}
+          >
             {gaps.length === 0 ? "No gaps" : plural(gaps.length, "gap")}
-          </dd>
-        </div>
-        <div>
-          <dt>explained (other activity)</dt>
-          <dd className="gap-summary__value--explained">{plural(explainedMonths, "month")}</dd>
-        </div>
-      </dl>
+          </strong>
+          <small>{plural(unrecordedMonths, "month")} unrecorded</small>
+        </p>
+        <p className="gap-summary__stat">
+          <strong className="gap-summary__value--explained">
+            {plural(explainedMonths, "month")}
+          </strong>
+          <small>explained (other activity)</small>
+        </p>
+      </div>
 
       <div className="gap-summary__progress">
         <progress
