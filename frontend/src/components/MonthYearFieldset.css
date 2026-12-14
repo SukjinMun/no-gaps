@@ -1,0 +1,63 @@
+.month-year {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.month-year legend {
+  font-weight: 600;
+  padding: 0 6px;
+}
+
+.month-year__parts {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.month-year__part {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.month-year__part label {
+  font-weight: 600;
+}
+
+.month-year select,
+.month-year input[type="text"] {
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  min-height: 44px;
+  width: 100%;
+  background: var(--surface);
+  font: inherit;
+}
+
+.month-year select:disabled,
+.month-year input[type="text"]:disabled {
+  background: #e9ecef;
+}
+
+.month-year--invalid select,
+.month-year--invalid input[type="text"] {
+  border: 2px solid var(--danger);
+}
+
+.month-year__hint {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.month-year__error {
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 600;
+}

@@ -65,7 +65,9 @@ const job = {
 
 async function call(handler, req) {
   const res = fakeRes();
-  await handler({ params: {}, query: {}, body: {}, ...req }, res);
+  // login stands in for Passport's req.login.
+  const login = (user, done) => done();
+  await handler({ params: {}, query: {}, body: {}, login, ...req }, res);
   return res;
 }
 
