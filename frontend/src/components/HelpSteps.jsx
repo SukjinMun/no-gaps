@@ -32,7 +32,13 @@ function StepIcon({ name, maskId }) {
       <defs>
         <mask id={maskId} maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36">
           <rect x="-6" y="-6" width="36" height="36" fill="white" />
-          <g fill="none" stroke="black" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <g
+            fill="none"
+            stroke="black"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
             {ICONS[name]}
           </g>
         </mask>
