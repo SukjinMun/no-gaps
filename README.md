@@ -353,9 +353,13 @@ Where each rubric item is in this repository.
 
 ## Code freeze
 
-The final project is due on 2026.12.16 at 2:59 am ET.
+The final project is due on 2026.12.16 at 2:59 am ET, and the code freeze is 24 hours before that
+time, on 2026.12.15 at 2:59 am ET. The commits after that time change only this README and the files
+under `docs/`.
 
 - Suk Jin Mun's last code commit of the final project is d76c06e of 2026.12.15 at 1:48 am ET.
+- Alejandra Aimee Rivas Montes's last code commit of the final project is fa10cd1 of 2026.12.15 at
+  1:11 am ET. Pull request 21 merged that commit into `final-project` at 1:21 am ET.
 
 The code freeze of Project 3 was on 2026.11.17 at 2:59 am ET.
 
