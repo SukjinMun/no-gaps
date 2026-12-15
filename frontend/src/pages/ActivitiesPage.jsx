@@ -163,7 +163,7 @@ export default function ActivitiesPage() {
     <main className="activities-page">
       <div className="activities-page__header">
         <div>
-          <h1 className="activities-page__title">Jobs &amp; Schools</h1>
+          <h1>Jobs &amp; Schools</h1>
           <p>
             Every job, school and explained period, with any missing months in the last 10 years
             flagged.

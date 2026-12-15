@@ -78,12 +78,6 @@
   font-size: 13px;
 }
 
-.activity-form__error {
-  color: var(--danger);
-  font-size: 13px;
-  font-weight: 600;
-}
-
 .activity-form__buttons {
   display: flex;
   flex-wrap: wrap;

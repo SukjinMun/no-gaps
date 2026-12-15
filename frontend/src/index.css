@@ -30,8 +30,6 @@
   --gap-text: #664d03;
   --gap-bg: #fff3cd;
   --gap-border: #e0c46b;
-  /* Border of the "Add … for these months" buttons. */
-  --gap-action-border: #997404;
   /* --covered is for fills; --covered-text is for green text. */
   --covered: #198754;
   --covered-text: #146c43;
@@ -172,9 +170,7 @@ summary:focus-visible {
 /* Bootstrap replaces the outline with a light box-shadow on its own controls
    (outline: 0). These rules put the same outline back. */
 .btn:focus-visible,
-.form-control:focus-visible,
-.form-select:focus-visible,
-.form-check-input:focus-visible {
+.form-control:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
   box-shadow: none;
