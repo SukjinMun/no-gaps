@@ -11,6 +11,7 @@ import {
   updateActivity,
 } from "../api/activitiesApi.js";
 import HelpSteps from "../components/HelpSteps.jsx";
+import { csvFilename, downloadCsv, toCsv } from "../utils/exportCsv.js";
 import "./ActivitiesPage.css";
 
 const HELP_STEPS = [
@@ -148,8 +149,14 @@ export default function ActivitiesPage() {
     setHighlightedId(id);
   }
 
+  // The file has every activity plus the gaps of the Gap check (last 10 years).
+  function handleDownload() {
+    downloadCsv(toCsv(activities, summary?.gaps ?? []), csvFilename());
+  }
+
   function handleAddForGap(gap) {
-    setFormActivity({ type: "other", startMonth: gap.start, endMonth: gap.end });
+    // The dates come from the gap; the user still chooses the type.
+    setFormActivity({ type: "", startMonth: gap.start, endMonth: gap.end });
   }
 
   return (
@@ -163,13 +170,36 @@ export default function ActivitiesPage() {
           </p>
         </div>
         {status === "ready" && (
-          <button
-            type="button"
-            className="activities-page__add"
-            onClick={() => setFormActivity({})}
-          >
-            + Add activity
-          </button>
+          <div className="activities-page__actions">
+            {activities.length > 0 && (
+              <button type="button" className="activities-page__download" onClick={handleDownload}>
+                {/* Icon from Lucide (https://lucide.dev): download. ISC License. */}
+                <svg
+                  className="activities-page__download-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M12 15V3" />
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <path d="m7 10 5 5 5-5" />
+                </svg>
+                Download CSV
+              </button>
+            )}
+            <button
+              type="button"
+              className="activities-page__add"
+              onClick={() => setFormActivity({})}
+            >
+              + Add activity
+            </button>
+          </div>
         )}
       </div>
 
@@ -227,6 +257,17 @@ export default function ActivitiesPage() {
             onEdit={setFormActivity}
             onDelete={handleDelete}
           />
+
+          {/* A second Add button after a long list. The empty list has its own. */}
+          {activities.length > 0 && (
+            <button
+              type="button"
+              className="activities-page__add activities-page__add--bottom"
+              onClick={() => setFormActivity({})}
+            >
+              + Add activity
+            </button>
+          )}
         </>
       )}
     </main>

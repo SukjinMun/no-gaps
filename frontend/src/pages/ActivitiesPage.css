@@ -42,6 +42,45 @@
   background: var(--primary-dark);
 }
 
+/* Download CSV sits to the left of + Add activity, on the same line. */
+.activities-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Secondary button: same size as + Add activity, outlined in gray. */
+.activities-page__download {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  /* 1px less than + Add activity, so with the 1px border both are the same height. */
+  padding: 9px 18px;
+  border: 1px solid var(--btn-secondary-border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.activities-page__download:hover {
+  background: var(--page);
+}
+
+.activities-page__download-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+
+/* The copy under the list sits in the middle of the page. */
+.activities-page__add--bottom {
+  align-self: center;
+}
+
 .activities-page__message {
   margin: 0;
   background: var(--danger-bg);
