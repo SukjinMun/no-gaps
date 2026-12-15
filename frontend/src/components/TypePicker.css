@@ -1,0 +1,103 @@
+.type-picker {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+/* A subtitle: larger and bolder than the normal labels. */
+.type-picker__legend {
+  margin: 0 0 4px;
+  padding: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.type-picker__hint {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+.type-picker__error {
+  margin: 0 0 12px;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.type-picker__options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .type-picker__options {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* One card per option. The grid stretches the three to the same height. */
+.type-picker__option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  height: 100%;
+  padding: 16px;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.type-picker__option:hover {
+  background: var(--page);
+}
+
+/* Selected: the border grows by 1px, so the padding shrinks by 1px and nothing moves. */
+.type-picker__option:has(input:checked) {
+  padding: 15px;
+  border: 2px solid var(--primary);
+  background: var(--primary-soft);
+}
+
+/* The card shows the focus, so the radio inside doesn't draw a second outline. */
+.type-picker__option:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.type-picker__option input:focus-visible {
+  outline: none;
+}
+
+.type-picker__option input {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin: 3px 0 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.type-picker__icon {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  color: var(--primary);
+}
+
+.type-picker__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.type-picker__title {
+  font-weight: 600;
+}
+
+.type-picker__description {
+  color: var(--muted);
+  font-size: 14px;
+}

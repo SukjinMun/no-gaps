@@ -1,5 +1,4 @@
 .help-steps {
-  --help-steps-soft: #e7f0fd;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -32,7 +31,7 @@
 .help-steps__step--open {
   flex: 1 1 auto;
   border-color: var(--primary);
-  background: var(--help-steps-soft);
+  background: var(--primary-soft);
 }
 
 .help-steps__toggle {
@@ -53,7 +52,7 @@
 }
 
 .help-steps__toggle:hover {
-  background: var(--help-steps-soft);
+  background: var(--primary-soft);
 }
 
 /* Negative icon: a filled circle with the drawing cut out of it. */
@@ -128,8 +127,9 @@
   border-radius: 3px;
 }
 
+/* Same look as a gap in the timeline bar. */
 .help-steps__swatch--gap-bar {
-  background: var(--gap-fill);
+  background: repeating-linear-gradient(135deg, var(--gap-fill) 0 6px, var(--gap-stripe) 6px 9px);
 }
 
 .help-steps__swatch--gap-row {
@@ -139,7 +139,7 @@
 
 .help-steps__swatch--overlap-row {
   background: var(--danger-bg);
-  border: 1px solid #f1aeb5;
+  border: 1px solid var(--danger-border);
 }
 
 .help-steps__panel .help-steps__closing {

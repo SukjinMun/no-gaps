@@ -21,33 +21,18 @@
 
 .activity-form__alert {
   background: var(--danger-bg);
-  color: #58151c;
-  border: 1px solid #f1aeb5;
+  color: var(--danger-text);
+  border: 1px solid var(--danger-border);
   border-radius: 6px;
   padding: 10px 14px;
   font-size: 14px;
 }
 
-.activity-form__types,
 .activity-form__contact {
   margin: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 4px 20px;
-}
-
-.activity-form__types {
-  border: 0;
-  padding: 0;
-}
-
-.activity-form__types legend {
-  font-weight: 600;
-  margin-bottom: 4px;
-  padding: 0;
-}
-
-.activity-form__contact {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 16px;
@@ -116,7 +101,7 @@
 .activity-form__save {
   border: 0;
   background: var(--primary);
-  color: #ffffff;
+  color: var(--on-primary);
   font-weight: 600;
 }
 
@@ -130,7 +115,7 @@
 }
 
 .activity-form__cancel {
-  border: 1px solid #adb5bd;
+  border: 1px solid var(--btn-secondary-border);
   background: var(--surface);
   color: var(--muted);
 }

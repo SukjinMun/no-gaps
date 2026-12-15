@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
 import ActivityForm from "../components/ActivityForm.jsx";
 import ActivityList from "../components/ActivityList.jsx";
 import GapSummary from "../components/GapSummary.jsx";
@@ -12,6 +11,7 @@ import {
   updateActivity,
 } from "../api/activitiesApi.js";
 import HelpSteps from "../components/HelpSteps.jsx";
+import { csvFilename, downloadCsv, toCsv } from "../utils/exportCsv.js";
 import "./ActivitiesPage.css";
 
 const HELP_STEPS = [
@@ -83,24 +83,6 @@ export default function ActivitiesPage() {
   const [highlightedId, setHighlightedId] = useState(null);
   const [listChanged, setListChanged] = useState(0);
   const formRef = useRef(null);
-  const headingRef = useRef(null);
-  const location = useLocation();
-  const navigate = useNavigate();
-  // Set by the register form: "Account created. Welcome, <username>".
-  const [welcome] = useState(() => location.state?.welcome ?? "");
-  const [announcement, setAnnouncement] = useState("");
-
-  // After registering: move the focus to the h1 and announce the welcome.
-  // The live region is already on the page, so filling it now is announced.
-  // The router state is cleared so a reload doesn't show the message again.
-  useEffect(() => {
-    if (!welcome) return;
-    headingRef.current?.focus();
-    setAnnouncement(welcome);
-    navigate(location.pathname, { replace: true, state: null });
-    // Runs once, on arrival.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   const load = useCallback(async () => {
     try {
@@ -167,33 +149,57 @@ export default function ActivitiesPage() {
     setHighlightedId(id);
   }
 
+  // The file has every activity plus the gaps of the Gap check (last 10 years).
+  function handleDownload() {
+    downloadCsv(toCsv(activities, summary?.gaps ?? []), csvFilename());
+  }
+
   function handleAddForGap(gap) {
-    setFormActivity({ type: "other", startMonth: gap.start, endMonth: gap.end });
+    // The dates come from the gap; the user still chooses the type.
+    setFormActivity({ type: "", startMonth: gap.start, endMonth: gap.end });
   }
 
   return (
     <main className="activities-page">
       <div className="activities-page__header">
         <div>
-          <h1 ref={headingRef} tabIndex={-1} className="activities-page__title">
-            Jobs &amp; Schools
-          </h1>
+          <h1 className="activities-page__title">Jobs &amp; Schools</h1>
           <p>
             Every job, school and explained period, with any missing months in the last 10 years
             flagged.
           </p>
-          <div role="status" aria-live="polite" aria-atomic="true">
-            {announcement && <div className="activities-page__welcome">{announcement}</div>}
-          </div>
         </div>
         {status === "ready" && (
-          <button
-            type="button"
-            className="activities-page__add"
-            onClick={() => setFormActivity({})}
-          >
-            + Add activity
-          </button>
+          <div className="activities-page__actions">
+            {activities.length > 0 && (
+              <button type="button" className="activities-page__download" onClick={handleDownload}>
+                {/* Icon from Lucide (https://lucide.dev): download. ISC License. */}
+                <svg
+                  className="activities-page__download-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M12 15V3" />
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <path d="m7 10 5 5 5-5" />
+                </svg>
+                Download CSV
+              </button>
+            )}
+            <button
+              type="button"
+              className="activities-page__add"
+              onClick={() => setFormActivity({})}
+            >
+              + Add activity
+            </button>
+          </div>
         )}
       </div>
 
@@ -251,6 +257,17 @@ export default function ActivitiesPage() {
             onEdit={setFormActivity}
             onDelete={handleDelete}
           />
+
+          {/* A second Add button after a long list. The empty list has its own. */}
+          {activities.length > 0 && (
+            <button
+              type="button"
+              className="activities-page__add activities-page__add--bottom"
+              onClick={() => setFormActivity({})}
+            >
+              + Add activity
+            </button>
+          )}
         </>
       )}
     </main>

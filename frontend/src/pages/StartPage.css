@@ -13,6 +13,15 @@
   font-size: 32px;
 }
 
+/* Welcome message after creating an account */
+.start-page__welcome {
+  background: var(--success-bg);
+  color: var(--success-text);
+  border: 1px solid var(--success-border);
+  border-radius: 6px;
+  padding: 10px 14px;
+}
+
 .start-page__lead {
   max-width: 70ch;
   margin: 0;

@@ -3,37 +3,52 @@
   --text: #212529;
   --muted: #495057;
   --border: #dee2e6;
-  --input-border: #ced4da;
+  /* Borders that mark a control (input, select, textarea, secondary button) need 3:1 contrast. */
+  --input-border: #6c757d;
+  --btn-secondary-border: #6c757d;
   --page: #f8f9fa;
   --surface: #ffffff;
+  --disabled-bg: #e9ecef;
+  /* One brand blue for every action: buttons, links and Edit.
+     --primary-dark is its hover shade, the text on light blue and the focus outline
+     (darker than --primary, so a focused control stands apart from a selected one). */
   --primary: #0b5ed7;
   --primary-dark: #084298;
-  --link: #0a58ca;
+  --primary-soft: #e7f1ff;
+  --on-primary: #ffffff;
+  --link: var(--primary);
+  --focus: var(--primary-dark);
+  /* Errors, overlaps and Delete */
   --danger: #b02a37;
   --danger-bg: #f8d7da;
+  --danger-border: #f1aeb5;
+  --danger-text: #58151c;
+  /* Success messages and the School badge */
+  --success-bg: #d1e7dd;
+  --success-border: #a3cfbb;
+  --success-text: #0a3622;
   --gap-text: #664d03;
   --gap-bg: #fff3cd;
   --gap-border: #e0c46b;
+  /* Border of the "Add … for these months" buttons. */
+  --gap-action-border: #997404;
+  /* --covered is for fills; --covered-text is for green text. */
   --covered: #198754;
+  --covered-text: #146c43;
   --explained: #055160;
-  --work: var(--primary);
-  --school: var(--covered);
+  /* Activity types keep their own values, so they can change apart from the brand colors. */
+  --work: #0b5ed7;
+  --school: #198754;
   --other: #0aa2c0;
+  --other-bg: #cff4fc;
   --gap-fill: #ffd966;
+  /* Diagonal stripes over --gap-fill mark the unrecorded months in the timeline bar. */
+  --gap-stripe: #c99a06;
   --radius: 8px;
   --bar-bg: #1e293b;
   --bar-text: #ffffff;
   --bar-muted: #cbd5e1;
-  --primary-bg: #e7f1ff;
-  --on-primary: #ffffff;
-  --danger-text: #58151c;
-  --danger-border: #f1aeb5;
-  --success-bg: #d1e7dd;
-  --success-text: #0a3622;
-  --success-border: #a3cfbb;
-  --button-border: #adb5bd;
-  --disabled-bg: #e9ecef;
-  --focus: var(--primary-dark);
+  /* Light focus outline for the dark navigation bar and the skip link. */
   --focus-on-dark: #86b7fe;
   --font-text:
     "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -142,14 +157,24 @@ input[type="radio"] {
   accent-color: var(--primary);
 }
 
-:focus-visible {
+/* Focus: one visible outline for every control. */
+:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
-/* Bootstrap gives its buttons and boxes a faint glow instead of an outline. */
+/* Bootstrap replaces the outline with a light box-shadow on its own controls
+   (outline: 0). These rules put the same outline back. */
 .btn:focus-visible,
-.form-control:focus-visible {
+.form-control:focus-visible,
+.form-select:focus-visible,
+.form-check-input:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
   box-shadow: none;

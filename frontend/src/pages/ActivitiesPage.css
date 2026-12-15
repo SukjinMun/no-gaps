@@ -21,21 +21,6 @@
   font-size: 32px;
 }
 
-/* The h1 gets the focus from code (tabIndex -1), not from the keyboard,
-   so it doesn't need the focus ring. */
-.activities-page__title:focus {
-  outline: none;
-}
-
-.activities-page__welcome {
-  margin-top: 12px;
-  background: #d1e7dd;
-  color: #0a3622;
-  border: 1px solid #a3cfbb;
-  border-radius: 6px;
-  padding: 10px 14px;
-}
-
 .activities-page__header p {
   margin: 0;
   color: var(--muted);
@@ -48,7 +33,7 @@
   border: 0;
   border-radius: 6px;
   background: var(--primary);
-  color: #ffffff;
+  color: var(--on-primary);
   font-weight: 600;
   cursor: pointer;
 }
@@ -57,11 +42,50 @@
   background: var(--primary-dark);
 }
 
+/* Download CSV sits to the left of + Add activity, on the same line. */
+.activities-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Secondary button: same size as + Add activity, outlined in gray. */
+.activities-page__download {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  /* 1px less than + Add activity, so with the 1px border both are the same height. */
+  padding: 9px 18px;
+  border: 1px solid var(--btn-secondary-border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.activities-page__download:hover {
+  background: var(--page);
+}
+
+.activities-page__download-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+
+/* The copy under the list sits in the middle of the page. */
+.activities-page__add--bottom {
+  align-self: center;
+}
+
 .activities-page__message {
   margin: 0;
   background: var(--danger-bg);
-  color: #58151c;
-  border: 1px solid #f1aeb5;
+  color: var(--danger-text);
+  border: 1px solid var(--danger-border);
   border-radius: 6px;
   padding: 10px 14px;
 }
