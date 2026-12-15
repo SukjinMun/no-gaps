@@ -13,10 +13,12 @@
   font-size: 20px;
 }
 
+/* The 2px gap shows this white background between all segments. */
 .life-timeline__bar {
   display: flex;
   gap: 2px;
   min-height: 56px;
+  background: var(--surface);
   border-radius: 6px;
   /* Many segments on a narrow screen scroll, so none is cut off. */
   overflow-x: auto;
@@ -54,11 +56,10 @@
   background: var(--other);
 }
 
-/* The light yellow alone is too faint against white (under 3:1), so gaps get a dark outline.
-   The legend swatch uses the same class and gets the same outline. */
+/* Gaps are striped so they read as "missing" and not as one more color.
+   The legend swatch uses the same class, so it matches the bar. */
 .life-timeline__color--gap {
-  background: var(--gap-fill);
-  border: 1px solid var(--gap-outline);
+  background: repeating-linear-gradient(135deg, var(--gap-fill) 0 6px, var(--gap-stripe) 6px 9px);
 }
 
 .life-timeline__color--work-school {

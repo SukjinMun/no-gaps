@@ -129,8 +129,7 @@
 
 /* Same look as a gap in the timeline bar. */
 .help-steps__swatch--gap-bar {
-  background: var(--gap-fill);
-  border: 1px solid var(--gap-outline);
+  background: repeating-linear-gradient(135deg, var(--gap-fill) 0 6px, var(--gap-stripe) 6px 9px);
 }
 
 .help-steps__swatch--gap-row {

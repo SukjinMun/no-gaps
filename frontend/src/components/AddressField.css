@@ -24,7 +24,7 @@
 
 .address-field .form-control:focus {
   border-color: var(--primary-dark);
-  background-color: var(--primary-bg);
+  background-color: var(--primary-soft);
 }
 
 .address-field .form-control[aria-invalid="true"] {
