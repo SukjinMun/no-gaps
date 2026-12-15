@@ -27,9 +27,18 @@ buttons, its gap button, the focus mark and the width of the buttons of its time
 of the Gap check figures in the HTML and the place of the keyboard focus after an action.
 
 For the final project, Alejandra changed the date boxes of the activity form to a Month list and a
-Year box. She made **Create account** log the new user in and open the Jobs & Schools page with a
-welcome message. She also made the four help steps under **How to use this page**, which both the
-Jobs & Schools page and the Addresses page now use.
+Year box, and the form now asks **What are you adding?** with three cards before its other boxes.
+She made **Create account** log the new user in and open the Start page with a welcome message. She
+made the four help steps under **How to use this page**, which both the Jobs & Schools page and the
+Addresses page now use. She also added **Download CSV** and a second **+ Add activity** button to
+the Jobs & Schools page, drew the gaps of its timeline bar with stripes and moved every color of
+the app into variables of `frontend/src/index.css`.
+
+After those changes Suk made five small corrections. He reworded the error of a start date that is
+not complete. He gave the street links in the red row of the Gap check a darker blue, because the
+new link blue was too pale there. He restored the space under the title of the Start page, and he
+kept the keyboard focus on that title after **Create account** and on the type cards after a failed
+save. He also removed style rules that nothing used.
 
 ## Class
 
@@ -60,10 +69,14 @@ each did three tasks, and the study found nine issues. The final app changes eig
 issues, while the ninth issue is that the app is in English only and gets no change. One of those
 eight issues was that in Project 3 the app opened the Jobs & Schools page after login, so the final
 app opens a Start page after **Log in** instead. After **Create account** the final app logs the new
-user in and opens the Jobs & Schools page with a welcome message.
+user in and opens the Start page with a welcome message.
 [docs/USABILITY.md](docs/USABILITY.md) lists the nine issues, the eight changes and seven pictures
 of the app before and after. The same file lists fifteen smaller remarks of the participants and
 what the final app does for each.
+
+Alejandra Aimee Rivas Montes tested the Jobs & Schools page of Project 3 with three participants.
+[docs/Usability_Study_Report_Alejandra_Rivas.pdf](docs/Usability_Study_Report_Alejandra_Rivas.pdf)
+is her report.
 
 ## Demo
 
@@ -95,10 +108,10 @@ Demo accounts (password `nogaps-demo`):
 
 1. On the **Log in** page, select **Create an account**. Enter a username and a password of at least
    8 characters. Type the password again in **Confirm password** and press **Create account**.
-2. The app logs you in and opens the **Jobs & Schools** page with the message "Account created.
-   Welcome" and your username. Select **Addresses** in the top bar.
-3. When you log in the next time, the **Start** page opens with one card for Addresses and one card
-   for Jobs & Schools. Press **Open Addresses**.
+2. The app logs you in and opens the **Start** page with the message "Account created. Welcome" and
+   your username. The Start page has one card for Addresses and one card for Jobs & Schools. Press
+   **Open Addresses**.
+3. When you log in the next time, the same **Start** page opens with no message.
 4. Press **+ Add address** and fill each box marked required. For the address where you live now,
    check **I live here now**, so the form needs no end month. Press **Save address** to return to
    the Addresses page.
@@ -139,14 +152,12 @@ error. So the colors of a page show at once what still needs work.
 
 The dark slate `#1e293b` of the top bar and the footer is a dark shade of the main blue. Green, red
 and the grays come from Bootstrap 5, and the colors are variables at the top of
-`frontend/src/index.css`. A few files of the Jobs & Schools page write the same values directly. The
-help steps of the Addresses page and of the Jobs & Schools page write the red border `#f1aeb5`
-directly and use their own light blue `#e7f0fd` behind the open step.
+`frontend/src/index.css`. Every other CSS file reads its colors from those variables.
 
 | Color                    | Value                           | Meaning                                                                                 |
 | ------------------------ | ------------------------------- | --------------------------------------------------------------------------------------- |
 | Blue, the main color     | `#0b5ed7`                       | Approve, such as **Log in**, **Create account**, **+ Add address** and **Save address** |
-| White with a gray border | `#ffffff` with border `#adb5bd` | Cancel                                                                                  |
+| White with a gray border | `#ffffff` with border `#6c757d` | Cancel                                                                                  |
 | Red                      | `#b02a37`, light `#f8d7da`      | Delete, errors and the months that two addresses share                                  |
 | Yellow, the complement   | `#ffd966`, light `#fff3cd`      | Months of a gap                                                                         |
 | Green                    | `#198754`                       | Covered months                                                                          |
@@ -183,9 +194,10 @@ each page, the `header` with the `nav` comes first, then the `main` and then the
 
 A script did every task of the final app with the keyboard and no mouse. One step of the script is
 one key press, one typed word or one check of where the keyboard focus is after an action. A task
-fails when the script cannot do the task with the keyboard, and no task failed in the 517 steps. The
-last changes of the Jobs & Schools page log a new account in at once and ask for each date with a
-Month list and a Year box. With those changes the script has 530 steps, and no task failed.
+fails when the script cannot do the task with the keyboard. On 2026.12.14 the script had 517 steps,
+and no task failed. The last changes of the Jobs & Schools page log a new account in at once, ask
+what the user is adding with three cards and ask for each date with a Month list and a Year box.
+With those changes the script has 535 steps, and no task failed.
 
 In Project 3 the same script recorded two faults on the Jobs & Schools page, and the final app
 corrects both. The timeline bar on Jobs & Schools has one button for each run of months with the
@@ -196,11 +208,12 @@ When the activity form opens, the focus now moves to the title of the form, and 
 opens with the focus on **Cancel**.
 
 A state is one page in one condition, such as a form that shows its error messages. The
-accessibility checker axe-core 4.14.1 tested 27 states covering every page of the final app. Of
-those 27 states, 19 ran in a browser window 1280 pixels wide and 8 ran in a browser window 390
-pixels wide. An incomplete result is a check that axe-core cannot decide and leaves to a person.
-The checker found 0 violations and 0 incomplete results in the 27 states, and Project 3 also had 0
-violations in axe-core.
+accessibility checker axe-core 4.14.1 tested 29 states covering every page of the final app. Of
+those 29 states, 20 ran in a browser window 1280 pixels wide and 9 ran in a browser window 390
+pixels wide. Two of the 29 states came with the last changes of the Jobs & Schools page. They show
+the activity form before the user chooses what to add. An incomplete result is a check that
+axe-core cannot decide and leaves to a person. The checker found 0 violations and 0 incomplete
+results in the 29 states, and Project 3 also had 0 violations in axe-core.
 
 In Lighthouse 13.7.0 the highest accessibility score is 100, and every page of the final app got
 100 on desktop and on mobile. In Project 3 Lighthouse gave 100 to the login, Create account and
@@ -298,41 +311,41 @@ user's entries.
 
 Where each rubric item is in this repository.
 
-| Rubric item                                   | Where                                                                                                                                                                          |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Design document                               | [docs/DESIGN.pdf](docs/DESIGN.pdf) has the project description, the user personas, the user stories and the design mockups                                                     |
-| Requirements approved in #project             | [Objective](#objective)                                                                                                                                                        |
-| Is the app actually useful                    | [Objective](#objective) names the forms that ask for these histories                                                                                                           |
-| Instructions on how to use the app            | [How to use](#how-to-use) and "How to use this page" on the Addresses page and on the Jobs & Schools page                                                                      |
-| ESLint config file                            | `backend/eslint.config.js` and `frontend/eslint.config.js`, run with `npm run lint`                                                                                            |
-| Code organization                             | [Project structure](#project-structure)                                                                                                                                        |
-| At least 3 React components (using hooks)     | `frontend/src/components` and `frontend/src/pages`                                                                                                                             |
-| Each React component in its own file          | One `.jsx` file per component in those two folders, plus `frontend/src/App.jsx`                                                                                                |
-| Deployed on a public server                   | [Demo](#demo)                                                                                                                                                                  |
-| 2 Mongo collections with CRUD                 | `activities` by Alejandra (`backend/routes/activities.js`, `backend/db/activitiesDB.js`) and `addresses` by Suk (`backend/routes/Addresses.js`, `backend/db/MyDBAddresses.js`) |
-| 1k synthetic records                          | `npm run seed` adds 1,200+ activities and 1,000+ addresses (`backend/seed`)                                                                                                    |
-| Node + Express                                | `backend/server.js` and `backend/app.js`                                                                                                                                       |
-| Prettier                                      | `.prettierrc.json`, run with `npm run format`                                                                                                                                  |
-| Standard HTML elements                        | Real `button`, `a`, `form`, `label` and `input` elements                                                                                                                       |
-| CSS organized by components                   | Each component imports the CSS file with its own name                                                                                                                          |
-| README                                        | Authors, class link, objective and screenshots above, instructions in [Build and run](#build-and-run)                                                                          |
-| No exposed credentials                        | `backend/.env.example` has no secret and `.env` is in `.gitignore`                                                                                                             |
-| package.json for the backend and the frontend | `backend/package.json` and `frontend/package.json`                                                                                                                             |
-| MIT license                                   | [LICENSE](LICENSE)                                                                                                                                                             |
-| No leftover code                              | Every source file is imported by another file or run by an npm script                                                                                                          |
-| Video                                         | [Demo](#demo)                                                                                                                                                                  |
-| Code frozen on time                           | [Code freeze](#code-freeze)                                                                                                                                                    |
-| PropTypes                                     | The `propTypes` block of each component file                                                                                                                                   |
-| No axios, Mongoose or CORS                    | The dependencies in the two `package.json` files                                                                                                                               |
-| Authentication using Passport                 | `backend/auth/passport.js` and `backend/routes/auth.js`                                                                                                                        |
-| Hierarchy of design                           | [Layout](#layout) and section 8 of [docs/DESIGN.pdf](docs/DESIGN.pdf)                                                                                                          |
-| Alignment and spacing                         | Section 8 of [docs/DESIGN.pdf](docs/DESIGN.pdf)                                                                                                                                |
-| Color palette with approve and cancel colors  | [Colors](#colors)                                                                                                                                                              |
-| Typography                                    | [Fonts](#fonts)                                                                                                                                                                |
-| Keyboard only                                 | [Accessibility](#accessibility)                                                                                                                                                |
-| axe and Lighthouse                            | [Accessibility](#accessibility)                                                                                                                                                |
-| Usability study report                        | [Usability study](#usability-study) and [docs/USABILITY.md](docs/USABILITY.md)                                                                                                 |
-| HTML elements in semantic order               | [Accessibility](#accessibility)                                                                                                                                                |
+| Rubric item                                   | Where                                                                                                                                                                              |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Design document                               | [docs/DESIGN.pdf](docs/DESIGN.pdf) has the project description, the user personas, the user stories and the design mockups                                                         |
+| Requirements approved in #project             | [Objective](#objective)                                                                                                                                                            |
+| Is the app actually useful                    | [Objective](#objective) names the forms that ask for these histories                                                                                                               |
+| Instructions on how to use the app            | [How to use](#how-to-use) and "How to use this page" on the Addresses page and on the Jobs & Schools page                                                                          |
+| ESLint config file                            | `backend/eslint.config.js` and `frontend/eslint.config.js`, run with `npm run lint`                                                                                                |
+| Code organization                             | [Project structure](#project-structure)                                                                                                                                            |
+| At least 3 React components (using hooks)     | `frontend/src/components` and `frontend/src/pages`                                                                                                                                 |
+| Each React component in its own file          | One `.jsx` file per component in those two folders, plus `frontend/src/App.jsx`                                                                                                    |
+| Deployed on a public server                   | [Demo](#demo)                                                                                                                                                                      |
+| 2 Mongo collections with CRUD                 | `activities` by Alejandra (`backend/routes/activities.js`, `backend/db/activitiesDB.js`) and `addresses` by Suk (`backend/routes/Addresses.js`, `backend/db/MyDBAddresses.js`)     |
+| 1k synthetic records                          | `npm run seed` adds 1,200+ activities and 1,000+ addresses (`backend/seed`)                                                                                                        |
+| Node + Express                                | `backend/server.js` and `backend/app.js`                                                                                                                                           |
+| Prettier                                      | `.prettierrc.json`, run with `npm run format`                                                                                                                                      |
+| Standard HTML elements                        | Real `button`, `a`, `form`, `label` and `input` elements                                                                                                                           |
+| CSS organized by components                   | Each component imports the CSS file with its own name                                                                                                                              |
+| README                                        | Authors, class link, objective and screenshots above, instructions in [Build and run](#build-and-run)                                                                              |
+| No exposed credentials                        | `backend/.env.example` has no secret and `.env` is in `.gitignore`                                                                                                                 |
+| package.json for the backend and the frontend | `backend/package.json` and `frontend/package.json`                                                                                                                                 |
+| MIT license                                   | [LICENSE](LICENSE)                                                                                                                                                                 |
+| No leftover code                              | Every source file is imported by another file or run by an npm script                                                                                                              |
+| Video                                         | [Demo](#demo)                                                                                                                                                                      |
+| Code frozen on time                           | [Code freeze](#code-freeze)                                                                                                                                                        |
+| PropTypes                                     | The `propTypes` block of each component file                                                                                                                                       |
+| No axios, Mongoose or CORS                    | The dependencies in the two `package.json` files                                                                                                                                   |
+| Authentication using Passport                 | `backend/auth/passport.js` and `backend/routes/auth.js`                                                                                                                            |
+| Hierarchy of design                           | [Layout](#layout) and section 8 of [docs/DESIGN.pdf](docs/DESIGN.pdf)                                                                                                              |
+| Alignment and spacing                         | Section 8 of [docs/DESIGN.pdf](docs/DESIGN.pdf)                                                                                                                                    |
+| Color palette with approve and cancel colors  | [Colors](#colors)                                                                                                                                                                  |
+| Typography                                    | [Fonts](#fonts)                                                                                                                                                                    |
+| Keyboard only                                 | [Accessibility](#accessibility)                                                                                                                                                    |
+| axe and Lighthouse                            | [Accessibility](#accessibility)                                                                                                                                                    |
+| Usability study report                        | [Usability study](#usability-study), [docs/USABILITY.md](docs/USABILITY.md) and [docs/Usability_Study_Report_Alejandra_Rivas.pdf](docs/Usability_Study_Report_Alejandra_Rivas.pdf) |
+| HTML elements in semantic order               | [Accessibility](#accessibility)                                                                                                                                                    |
 
 ## License
 
@@ -342,7 +355,7 @@ Where each rubric item is in this repository.
 
 The final project is due on 2026.12.16 at 2:59 am ET.
 
-- Suk Jin Mun's last code commit of the final project is 3e8d5e7 of 2026.12.14.
+- Suk Jin Mun's last code commit of the final project is d76c06e of 2026.12.15 at 1:48 am ET.
 
 The code freeze of Project 3 was on 2026.11.17 at 2:59 am ET.
 

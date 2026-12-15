@@ -71,7 +71,7 @@ login page and the top of the Addresses page say who needs No Gaps and what the 
 In Project 3 the app opened the Jobs & Schools page after login, so all three participants started
 task 1 on that page. Two participants found the link **Addresses** only after I told them where the
 link was. After **Log in** the final app opens a Start page with one card for each part of the app.
-After **Create account** the final app logs the new user in and opens the Jobs & Schools page with a
+After **Create account** the final app logs the new user in and opens the Start page with a
 welcome message. Each card says in one line what its part keeps and has one button that opens that
 part.
 
