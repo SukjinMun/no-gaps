@@ -75,19 +75,20 @@ of the app before and after. The same file lists fifteen smaller remarks of the 
 what the final app does for each.
 
 Alejandra Aimee Rivas Montes tested the Jobs & Schools page of Project 3 with three participants who
-each did nine tasks, and the study found eleven issues. The final app changes eight of the eleven
-issues. Three issues have no change. The final app keeps the word "activity" because Section 13A of
+each did nine tasks, and the study found eleven issues. The final app changes nine of the eleven
+issues. Two issues have no change. The final app keeps the word "activity" because Section 13A of
 the SF-86 form has the title "Employment Activities". Password recovery needs an email address and
-is left for a later version. The activity form marks only its optional boxes with the word
-"optional" as it did in Project 3, so a required box has no mark, although the report counts that
-issue as changed. The report ranks the date fields first. In Project 3 each date was one browser
-month box whose calendar hid the scroll bar of its year list, so the activity form of the final app
-asks for each date with a Month list and a Year box. In Project 3 the form also selected Work before
-the user chose a type, so the final app asks **What are you adding?** with three large cards and
-none selected. The final app also stripes the gaps on the timeline bar, says on the **Create
-account** page that passwords are stored hashed and that the data is never shared, and adds a
-**Download CSV** button. The System Usability Scale scores of the three participants were 100, 80
-and 82.5.
+is left for a later version. The report ranks the date fields first. In Project 3 each date was one
+browser month box whose calendar hid the scroll bar of its year list, so the activity form of the
+final app asks for each date with a Month list and a Year box. In Project 3 the form also selected
+Work before the user chose a type, so the final app asks **What are you adding?** with three large
+cards and none selected. One participant could not tell which boxes are required. As in Project 3,
+the activity form marks its optional boxes with the word "optional", and when a save fails it shows
+a message under each required box that is empty. In the final app the focus then moves to the first
+box with a message, and a screen reader reads each message with its box. The final app also stripes
+the gaps on the timeline bar, says on the **Create account** page that passwords are stored hashed
+and that the data is never shared, and adds a **Download CSV** button. The System Usability Scale
+scores of the three participants were 100, 80 and 82.5.
 [The full usability study report](docs/Usability_Study_Report_Alejandra_Rivas.pdf) has the nine
 tasks, the notes of each session and the eleven issues in order of priority.
 
@@ -101,6 +102,7 @@ Project 3 as it was submitted.
   [no-gaps-final.onrender.com](https://no-gaps-final.onrender.com). The first load can take about a
   minute because the free server sleeps when it is idle.
 - Deployed app of Project 3: [no-gaps.onrender.com](https://no-gaps.onrender.com)
+- Video of the final project: [YouTube](https://youtu.be/kUP3sp9boXI)
 - Video of Project 3: [YouTube](https://youtu.be/9in8LgxNYj0)
 - Design document: [docs/DESIGN.pdf](docs/DESIGN.pdf)
 - Slides of the final project: [Google Slides](https://docs.google.com/presentation/d/1PpPruKkhqFvoECy-FZCD6WgXM82oNa0DRJDp_OZZTpU/edit?usp=drive_link)
