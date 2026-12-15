@@ -9,8 +9,7 @@ I tested the address pages with three participants who each did three tasks on P
 usability issues. My three sessions found nine issues, and the final app changes eight of them. The final app also
 answers fifteen smaller remarks of the participants.
 Alejandra Aimee Rivas Montes is my project partner, and her part is the study of the Jobs & Schools
-pages with three
-participants.
+page with three participants.
 
 ## Address pages by Suk Jin Mun
 
