@@ -69,6 +69,8 @@ export default function ActivityForm({ initialActivity, onSave, onCancel }) {
   function handleTypeChange(type) {
     setField("type", type);
     setErrors((current) => {
+      // The same object means no new render of the errors, so the focus stays on the cards.
+      if (!current.type) return current;
       const next = { ...current };
       delete next.type;
       return next;
