@@ -42,6 +42,7 @@ export default function RegisterForm({ onRegistered }) {
         <h1>Create your account</h1>
         <p>
           Keep your past addresses, jobs and schools in one place. Only you can see your entries.
+          Passwords are stored hashed, and your data is never shared.
         </p>
       </div>
 
