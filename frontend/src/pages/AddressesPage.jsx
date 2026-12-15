@@ -167,10 +167,6 @@ export default function AddressesPage() {
         )}
       </div>
 
-      {/* Open for a user with no addresses yet, closed once they have some.
-          total counts all of the user's addresses, not only the filtered ones. */}
-      <HelpSteps id="addresses-help" steps={HELP_STEPS} open={status === "ready" && total === 0} />
-
       {status === "loading" && (
         <p role="status" className="addresses-page-status">
           Loading addresses...
@@ -212,6 +208,9 @@ export default function AddressesPage() {
             </Alert>
           )}
           <AddressGapCheck check={check} currentIds={currentIds} endMonths={endMonths} />
+          {/* The help stays under the Gap check. It is open for a user with no addresses yet
+              and closed once they have some. total counts all of the user's addresses. */}
+          <HelpSteps id="addresses-help" steps={HELP_STEPS} open={total === 0} />
           <AddressTimeline
             addresses={addresses}
             check={check}

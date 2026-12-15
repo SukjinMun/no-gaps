@@ -118,7 +118,10 @@ export default function App() {
               <RegisterForm
                 onRegistered={(newUser) => {
                   setUser(newUser);
+                  // Start, like after a login; the Start page shows the welcome.
+                  // replace: the Back button must not show this form to the user who is now logged in.
                   navigate("/", {
+                    replace: true,
                     state: { welcome: `Account created. Welcome, ${newUser.username}` },
                   });
                 }}

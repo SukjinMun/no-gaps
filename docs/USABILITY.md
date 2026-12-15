@@ -70,8 +70,10 @@ login page and the top of the Addresses page say who needs No Gaps and what the 
 
 In Project 3 the app opened the Jobs & Schools page after login, so all three participants started
 task 1 on that page. Two participants found the link **Addresses** only after I told them where the
-link was. After login the final app opens a Start page with one card for each part of the app. Each
-card says in one line what its part keeps and has one button that opens that part.
+link was. After **Log in** the final app opens a Start page with one card for each part of the app.
+After **Create account** the final app logs the new user in and opens the Jobs & Schools page with a
+welcome message. Each card says in one line what its part keeps and has one button that opens that
+part.
 
 ![After the login, Project 3 opens Jobs & Schools and the final app opens a Start page.](final/usability-2-after-login.png)
 
@@ -162,24 +164,28 @@ fifteen of them with a small change.
 | In all three sessions I had to say that the save worked.                                                                                      | After a save the Addresses page shows a green message with the street name.                                                                                         |
 
 Eight remarks get no change. Participant 1 wished that the Addresses page opened first, but the app
-has two parts, so the Start page opens first and Addresses is one click away. Participant 3 typed
-the username with a keyboard language other than English, and a web page cannot change the keyboard
-language. The browser of Participant 3 showed its own list of saved logins under the Username box,
-and the login boxes keep their autocomplete names because password managers and the Web Content
-Accessibility Guidelines ask for them. Participant 3 selected **Log in** only after I said so, and
-the recording does not show whether the next step was unclear, so the page gets no extra sentence.
-Participant 3 saved the city with a spelling mistake, and the app keeps what the user types because
-**Edit** corrects it. Participant 3 had the pointer on the closed line **How to use this page** and
-did not open it, and the line stays closed because open steps would push the timeline down on every
-visit. Participant 2 asked about the year 2024 while **End month** showed 2023, and the recording
-does not show where that year came from. Participant 2 read "last 10 years" on the Jobs & Schools
-page while the task was about 5 years, and the Start page now sends a user to the right part first.
+has two parts, so the Start page opens first after **Log in** and Addresses is one click away.
+Participant 3 typed the username with a keyboard language other than English, and a web page cannot
+change the keyboard language. The browser of Participant 3 showed its own list of saved logins under
+the Username box, and the login boxes keep their autocomplete names because password managers and
+the Web Content Accessibility Guidelines ask for them. Participant 3 selected **Log in** only after
+I said so, and the recording does not show whether the next step was unclear, so the page gets no
+extra sentence. Participant 3 saved the city with a spelling mistake, and the app keeps what the
+user types because **Edit** corrects it. Participant 3 had the pointer on the closed line **How to
+use this page** and did not open it, and for an account with addresses the line stays closed because
+open steps would push the timeline down on every visit. The line is open only while the account has
+no address. Participant 2 asked about the year 2024 while **End month** showed 2023, and the
+recording does not show where that year came from. Participant 2 read "last 10 years" on the Jobs &
+Schools page while the task was about 5 years, and after **Log in** the Start page now sends a user
+to the right part first.
 
 ### Other changes
 
 The final app also adds two fonts, a skip link and a browser tab title for each page, and these
-three changes do not come from the study. My keyboard and Lighthouse checks also found faults on
-the Jobs & Schools page, and the final app corrects them. The [Design](../README.md#design) and
+three changes do not come from the study. The line **How to use this page** on the Addresses page
+now opens four help steps, and this change comes from the work of my project partner Alejandra Aimee
+Rivas Montes and not from my study. My keyboard and Lighthouse checks also found faults on the Jobs
+& Schools page, and the final app corrects them. The [Design](../README.md#design) and
 [Accessibility](../README.md#accessibility) sections of the README describe those changes, give the
 contrast of the new focus mark and give the axe-core, Lighthouse and keyboard test results.
 
