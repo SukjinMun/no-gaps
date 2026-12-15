@@ -15,6 +15,7 @@
 
 /* Welcome message after creating an account */
 .start-page__welcome {
+  margin-top: 12px;
   background: var(--success-bg);
   color: var(--success-text);
   border: 1px solid var(--success-border);

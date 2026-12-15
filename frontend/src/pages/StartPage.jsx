@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import "./StartPage.css";
 
@@ -8,12 +8,15 @@ export default function StartPage() {
   // Set by the register form: "Account created. Welcome, <username>".
   const [welcome] = useState(() => location.state?.welcome ?? "");
   const [announcement, setAnnouncement] = useState("");
+  const headingRef = useRef(null);
 
   // The live region is already on the page, so filling it now is announced.
   // The router state is cleared so a reload doesn't show the message again.
   useEffect(() => {
     if (!welcome) return;
     setAnnouncement(welcome);
+    // The Create account button is gone, so the keyboard focus goes to the title.
+    headingRef.current?.focus();
     navigate(location.pathname, { replace: true, state: null });
     // Runs once, on arrival.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -21,9 +24,14 @@ export default function StartPage() {
 
   return (
     <main className="start-page">
-      <h1>Start</h1>
-      <div role="status" aria-live="polite" aria-atomic="true">
-        {announcement && <div className="start-page__welcome">{announcement}</div>}
+      {/* One block, so the empty message region adds no gap to the column. */}
+      <div>
+        <h1 ref={headingRef} tabIndex={-1}>
+          Start
+        </h1>
+        <div role="status" aria-live="polite" aria-atomic="true">
+          {announcement && <div className="start-page__welcome">{announcement}</div>}
+        </div>
       </div>
       <p className="start-page__lead">
         No Gaps keeps your past home addresses and your past jobs and schools for the long forms
