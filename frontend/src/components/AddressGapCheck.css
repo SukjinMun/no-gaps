@@ -125,6 +125,11 @@
   overflow-wrap: anywhere;
 }
 
+/* The shared link blue is too pale on the red row, so these links take the dark blue. */
+.address-gap-check-overlap a {
+  color: var(--primary-dark);
+}
+
 /* The Bootstrap button takes the shared primary color */
 .address-gap-check-fill {
   --bs-btn-padding-x: 12px;
