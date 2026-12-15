@@ -29,7 +29,7 @@ export function validateActivity(body = {}) {
   }
 
   if (!isValidMonth(startMonth)) {
-    errors.startMonth = "Start month is required (YYYY-MM).";
+    errors.startMonth = "Choose a month and type a 4-digit year.";
   }
 
   if (!isCurrent) {
